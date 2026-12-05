@@ -30,7 +30,7 @@ export const site = {
     shipDate: "28 December 2026",
   },
 
-  turnstileSiteKey: "1x00000000000000000000AA", // Cloudflare's always-pass test key; replace in production
+  turnstileSiteKey: "0x4AAAAAAGg8wQTNeLgCGKeP",
 
   countries: [
     "Japan",
