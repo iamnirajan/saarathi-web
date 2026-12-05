@@ -1,31 +1,23 @@
 ---
-// The Road Home: the S is a road from where you are to a house in Nepal. Keep in step with public/logo.svg.
+// Saarathi logo: a chariot wheel (Saarathi, the one who drives) starts the S-road, which ends in a saffron
+// circle holding Nepal's double pennant in white. Generated from the same geometry as public/logo.svg.
 interface Props {
-  variant?: "light" | "dark"; // light = blue tile for white backgrounds, dark = white tile for blue backgrounds
+  variant?: "light" | "dark"; // light = navy tile for white backgrounds, dark = white tile for navy backgrounds
   size?: number;
 }
 const { variant = "light", size = 40 } = Astro.props;
 
 const tile = variant === "dark" ? "#ffffff" : "#0B2E5C";
 const road = variant === "dark" ? "#0B2E5C" : "#ffffff";
-// At small sizes the dashed centre line turns to mush and the house needs to be bigger, so switch to the simple mark.
+// Below 28 px the dashed centre line turns to mush, so use the simpler small mark.
 const small = size < 28;
 ---
 
 <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Saarathi logo" xmlns="http://www.w3.org/2000/svg">
   <rect width="64" height="64" rx="15" fill={tile} />
   {small ? (
-    <g transform="translate(-5 0.6)">
-      <path d="M37.4 14.7 C29.8 13.08 20 15.6 20 24 C20 34 44 30 44 41 C44 52 24 52 19 45" fill="none" stroke={road} stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M46 17 L53 8.5 L60 17 V28 H46Z" fill="#F4A300" stroke-linejoin="round" />
-      <rect x="51" y="19.5" width="4" height="8.5" rx="1.2" fill={tile} />
-    </g>
+    <Fragment set:html={`<path d="M23.2 50.4 C30 53.6 44 51 44 41 C44 30 20 34 20 24 C20 13.5 36.5 11.6 44 18" fill="none" stroke="${road}" stroke-width="9" stroke-linecap="round"/><circle cx="45.6" cy="18.2" r="10.8" fill="#F4A300"/><path d="M40.14 10.33 V26.87" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><path d="M41.04 11.53 L51.96 17.73 L44.40 17.73 L51.96 24.87 L41.04 24.87Z" fill="#ffffff" stroke="#ffffff" stroke-width=".6" stroke-linejoin="round"/><circle cx="17.6" cy="46.6" r="10.4" fill="${tile}"/><circle cx="17.6" cy="46.6" r="8.6" fill="${tile}" stroke="${road}" stroke-width="3.6"/><g stroke="${road}" stroke-width="2.2" stroke-linecap="round"><line x1="20.37" y1="48.20" x2="24.18" y2="50.40"/><line x1="17.60" y1="49.80" x2="17.60" y2="54.20"/><line x1="14.83" y1="48.20" x2="11.02" y2="50.40"/><line x1="14.83" y1="45.00" x2="11.02" y2="42.80"/><line x1="17.60" y1="43.40" x2="17.60" y2="39.00"/><line x1="20.37" y1="45.00" x2="24.18" y2="42.80"/></g><circle cx="17.6" cy="46.6" r="3.2" fill="${road}"/><circle cx="17.6" cy="46.6" r="1.7" fill="#F4A300"/>`} />
   ) : (
-    <g transform="translate(-5 1.3)">
-      <path d="M37.4 14.7 C29.8 13.08 20 15.6 20 24 C20 34 44 30 44 41 C44 52 24 52 19 45" fill="none" stroke={road} stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M37.4 14.7 C29.8 13.08 20 15.6 20 24 C20 34 44 30 44 41 C44 52 24 52 19 45" fill="none" stroke={tile} stroke-width="1.4" stroke-dasharray="2.2 3.2" />
-      <path d="M45 17.5 L52 10 L59 17.5 V25.5 H45Z" fill="#F4A300" stroke-linejoin="round" />
-      <rect x="50" y="19" width="4" height="6.5" rx="1" fill={tile} />
-    </g>
+    <Fragment set:html={`<path d="M23.2 50.4 C30 53.6 44 51 44 41 C44 30 20 34 20 24 C20 13.5 36.5 11.6 44 18" fill="none" stroke="${road}" stroke-width="7.4" stroke-linecap="round"/><path d="M23.2 50.4 C30 53.6 44 51 44 41 C44 30 20 34 20 24 C20 13.5 36.5 11.6 44 18" fill="none" stroke="${tile}" stroke-width="1.3" stroke-dasharray="2.2 3.2"/><circle cx="45.6" cy="18.2" r="10.8" fill="#F4A300"/><path d="M40.14 10.33 V26.87" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><path d="M41.04 11.53 L51.96 17.73 L44.40 17.73 L51.96 24.87 L41.04 24.87Z" fill="#ffffff" stroke="#ffffff" stroke-width=".6" stroke-linejoin="round"/><circle cx="17.6" cy="46.6" r="10.0" fill="${tile}"/><circle cx="17.6" cy="46.6" r="8.2" fill="${tile}" stroke="${road}" stroke-width="3"/><g stroke="${road}" stroke-width="1.6" stroke-linecap="round"><line x1="20.37" y1="48.20" x2="23.84" y2="50.20"/><line x1="17.60" y1="49.80" x2="17.60" y2="53.80"/><line x1="14.83" y1="48.20" x2="11.36" y2="50.20"/><line x1="14.83" y1="45.00" x2="11.36" y2="43.00"/><line x1="17.60" y1="43.40" x2="17.60" y2="39.40"/><line x1="20.37" y1="45.00" x2="23.84" y2="43.00"/></g><circle cx="17.6" cy="46.6" r="3.2" fill="${road}"/><circle cx="17.6" cy="46.6" r="1.7" fill="#F4A300"/>`} />
   )}
 </svg>
