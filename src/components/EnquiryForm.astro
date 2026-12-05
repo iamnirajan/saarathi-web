@@ -32,8 +32,8 @@ const T = {
   en: {
     heading: "Get a free quote",
     sub: `Tell us what you need. ${site.replyHours}.`,
-    guarantee: "Not done right? We fix it free, or refund that job. See our",
-    refund: "refund policy",
+    guarantee: "Not done right? Free redo or refund.",
+    refund: "Refund policy",
     name: "Full name",
     country: "Country you live in",
     selectCountry: "Select a country",
@@ -58,8 +58,8 @@ const T = {
   ne: {
     heading: "निःशुल्क मूल्य जान्नुहोस्",
     sub: `के चाहिन्छ भन्नुहोस्। ${site.replyHoursNe}।`,
-    guarantee: "राम्रोसँग भएन? हामी निःशुल्क सच्याउँछौं, नभए त्यो कामको पैसा फिर्ता। हेर्नुहोस्:",
-    refund: "refund policy",
+    guarantee: "राम्रोसँग भएन? निःशुल्क फेरि गरिदिन्छौं, नभए पैसा फिर्ता।",
+    refund: "Refund policy",
     name: "पूरा नाम",
     country: "तपाईं बस्ने देश",
     selectCountry: "देश छान्नुहोस्",
@@ -93,7 +93,7 @@ const label = "block text-sm font-semibold text-brand";
     <h2 class="text-3xl font-bold text-brand">{T.heading}</h2>
     <p class="mt-2 text-body/80">{T.sub}</p>
     <p class="mt-3 text-sm font-semibold text-accent-text">
-      {T.guarantee}{" "}<a href="/refund-policy" class="underline">{T.refund}</a>.
+      {T.guarantee}{" "}<a href="/refund-policy" class="underline">{T.refund}</a>
     </p>
 
     <form id="enquiry-form" data-lang={lang} class="relative mt-8 space-y-5" novalidate>
