@@ -3,7 +3,7 @@
 **Goal:** turn social media into WhatsApp enquiries and paid jobs. Likes don't count; enquiries and jobs do.
 **Pilot targets** (from the BRD): 30+ paid jobs, 15+ reviews, 25% repeat customers in 8 weeks.
 
-All images are in `images/` in this folder (paths below are relative to it). Every caption (English and Nepali, with link and hashtags) is in `captions.md`. The images are git-ignored, so they live only on this computer: keep a backup.
+All images are in `images/` and the ready-made reels in `videos/` in this folder (paths below are relative to it). Every caption (English and Nepali, with link and hashtags) is in `captions.md`. The images and videos are git-ignored, so they live only on this computer: keep a backup.
 
 ---
 
@@ -68,20 +68,34 @@ The festival post is written for Dashain and Tihar (next in autumn 2027). Before
 
 The Cargo Day post (`templates/cargo-day-fill-in-dates.png`) goes out only once a cargo partner and date are confirmed.
 
-## 5. Short video ideas (TikTok, Reels)
+## 5. Ready-made reels (in `videos/`)
+Vertical 1080×1920 MP4s, 10–19 seconds, for Instagram Reels, TikTok, Facebook Reels and WhatsApp Status. They have no music on purpose: when you post, add a trending sound inside the app (that helps reach) and keep it quiet enough that the text is the hero. Captions for each are in `captions.md`.
+
+| Reel | Length | Post it |
+|---|---|---|
+| `reel-1-dont-ask-a-favour.mp4` | 12 s | Launch week, day 6, with the TU transcript post |
+| `reel-5-dont-ask-a-favour-nepali.mp4` | 11 s | Same week, Nepali audience (a day after reel 1) |
+| `reel-2-nepal-is-far.mp4` | 10 s | Launch week, day 1, with the tagline post |
+| `reel-3-first-job-pay-after-proof.mp4` | 11 s | Launch week, day 5; best one to boost as an ad later |
+| `reel-4-how-it-works.mp4` | 13 s | Launch week, day 7 |
+| `reel-6-our-services.mp4` | 19 s | Week 2; pin it to the top of the profile |
+
+What makes reels travel: the first second must stop the scroll (the chat bubble does that), keep them under 15 seconds where possible, post at the time your audience is online (evening in Japan and Australia is midday to afternoon in Nepal), and reply to every comment in the first hour. Real filmed proof clips (below) will beat any designed reel, so start filming from the first job.
+
+## 6. Short video ideas to film (TikTok, Reels)
 1. **"Your transcript, start to finish" in 20 seconds:** queue, counter, envelope, courier receipt (no faces or document details).
 2. **"What 5 kg of home looks like":** packing a parcel item by item, every item checked.
 3. **The favour chat:** text messages on screen ("Dai, can you...?" "Sorry, busy...") then the line "Don't ask a favour. Ask Saarathi."
 4. **Dhamila answers one question a week:** "Can you send ghee to Japan?" "How do I pay from abroad?" Builds trust fast.
 5. **House check in 15 seconds:** a Home Care visit, photos sent to the owner.
 
-## 6. Diaspora Facebook groups (the biggest free channel)
+## 7. Diaspora Facebook groups (the biggest free channel)
 - Join 10–15 groups: Nepali students in Japan, Australia, the UK and the USA, plus Nepalis in the Gulf and Malaysia.
 - **Help first.** When someone asks "how do I get my police report from abroad?", answer properly, then add "we can also do it for you" with the link.
 - Post a service post in a group only where the group allows it, and at most once a week per group.
 - Never spam or tag people. One reported post can get the page blocked.
 
-## 7. Tracking (what to check every Sunday, 20 minutes)
+## 8. Tracking (what to check every Sunday, 20 minutes)
 Every caption link carries a tag (`utm_campaign=...`). In the website admin (`/admin`):
 1. **Enquiries this week, by service and by campaign tag:** which posts brought enquiries?
 2. **Paid jobs and profit per service** (the scorecard).
@@ -89,12 +103,12 @@ Every caption link carries a tag (`utm_campaign=...`). In the website admin (`/a
 
 Then decide next week's posts: more of what brought enquiries, less of what didn't. After 8 weeks, use the same numbers to decide which services to keep (see the pilot plan's keep/pause/drop rule).
 
-## 8. Paid ads (only after week 2)
+## 9. Paid ads (only after week 2)
 - Don't pay for ads until the page has 9+ posts and at least one real review. A new page with ads and no proof looks like a scam.
 - **Test:** boost the First job offer and the Campaign transcript post, about USD 5 a day each for 7 days, aimed at Nepali speakers living in Japan and Australia.
 - Keep the ad that brings the most WhatsApp enquiries per dollar, and stop the other.
 
-## 9. Rules (never break these)
+## 10. Rules (never break these)
 - **Only real things:** real jobs, real customers, real reviews, with permission. Never invent a testimonial or a number.
 - **No customer data in posts:** no names, phone numbers, addresses, or documents readable in photos.
 - **Only legal items:** never show or offer anything on the "never carry" list.
@@ -102,9 +116,9 @@ Then decide next week's posts: more of what brought enquiries, less of what didn
 - **Dhamila approves anything said in her name.**
 - **Turn on two-factor login** on every social account before the first post.
 
-## 10. Weekly checklist
+## 11. Weekly checklist
 - [ ] 3 posts scheduled (Meta Business Suite is free and schedules Facebook and Instagram together)
-- [ ] 2 short videos
+- [ ] 2 short videos (a ready-made reel from `videos/` or a filmed proof clip)
 - [ ] 15 minutes a day in the diaspora groups
 - [ ] Every enquiry answered the same day
 - [ ] After each finished job: ask for permission, a photo for a proof story, and a short review

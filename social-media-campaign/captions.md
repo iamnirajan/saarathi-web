@@ -160,3 +160,15 @@ Image: `templates/testimonial-fill-in.png`
 WhatsApp: +977 986-0559045 · https://saarathi-np.pages.dev/?utm_source=facebook&utm_campaign=review
 
 #Saarathi #NepalisAbroad #NepaliInJapan #NepaliInAustralia #NepaliInUK #NepaliInUSA #Kathmandu #Nepal
+
+## Reels (in `videos/`)
+Use the caption of the matching post above, plus:
+
+- `reel-1-dont-ask-a-favour.mp4`: "Still waiting for dai? 😅 Don't ask a favour. Ask Saarathi." / "साथीलाई होइन, सारथीलाई।" (link tag: `utm_campaign=reel-favour`)
+- `reel-5-dont-ask-a-favour-nepali.mp4`: "दाइ बिजी हुनुहुन्छ? साथीलाई होइन, सारथीलाई।" (link tag: `utm_campaign=reel-favour-ne`)
+- `reel-2-nepal-is-far.mp4`: "Nepal is far. We're not. 🇳🇵" / "नेपाल टाढा छ, हामी छैनौं।" (link tag: `utm_campaign=reel-tagline`)
+- `reel-3-first-job-pay-after-proof.mp4`: "First job? See the proof, then pay. Zero risk to try us." / "पहिलो काम: प्रमाण हेर्नुहोस्, अनि मात्र तिर्नुहोस्।" (link tag: `utm_campaign=reel-firstjob`)
+- `reel-4-how-it-works.mp4`: "3 steps. One WhatsApp message to start." / "तीन चरण। सुरु गर्न एउटा WhatsApp सन्देश।" (link tag: `utm_campaign=reel-howitworks`)
+- `reel-6-our-services.mp4`: "Everything we can do for you in Nepal, in 20 seconds." / "नेपालमा तपाईंका लागि हामी के-के गर्छौं।" (link tag: `utm_campaign=reel-services`)
+
+On Instagram and TikTok a link in the caption isn't clickable: say "Link in bio" and keep the bio link pointing to the website.

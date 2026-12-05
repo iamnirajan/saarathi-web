@@ -29,5 +29,6 @@ pnpm-debug.log*
 # local wrangler/D1 state
 .wrangler/
 
-# Social media campaign images: kept locally, never pushed (only the .md files are tracked)
+# Social media campaign images and videos: kept locally, never pushed (only the .md files are tracked)
 social-media-campaign/images/
+social-media-campaign/videos/
