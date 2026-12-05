@@ -1,0 +1,33 @@
+---
+// Bottom action bar on phones. Hidden while the hero buttons or the form are on screen, so it never doubles them up.
+import { waLink, type Lang } from "../config/site";
+
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const T = {
+  en: { chat: "Chat on WhatsApp", quote: "Free quote" },
+  ne: { chat: "WhatsApp गर्नुहोस्", quote: "मूल्य जान्नुहोस्" },
+}[lang];
+---
+
+<div
+  id="mobile-bar"
+  class="fixed inset-x-0 bottom-0 z-40 flex translate-y-full gap-2 border-t border-brand/10 bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(11,46,92,0.08)] backdrop-blur transition-transform md:hidden"
+>
+  <a href={waLink()} class="flex-1 rounded-full bg-accent px-4 py-3 text-center text-sm font-bold text-brand">
+    {T.chat}
+  </a>
+  <a href="#enquire" class="rounded-full border-2 border-brand px-4 py-2.5 text-center text-sm font-bold text-brand">
+    {T.quote}
+  </a>
+</div>
+
+<script>
+  const bar = document.getElementById("mobile-bar")!;
+  const targets = ["hero", "enquire"].map((id) => document.getElementById(id)).filter(Boolean) as Element[];
+  const visible = new Set<Element>();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    bar.classList.toggle("translate-y-full", visible.size > 0);
+  });
+  targets.forEach((t) => io.observe(t));
+</script>

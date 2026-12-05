@@ -49,7 +49,7 @@ Migrations live in `migrations/` (`0001_init.sql`). The D1 binding is named `DB`
 
 ## Testing checklist
 
-- [ ] `node --test src/lib/` (validator tests)
+- [ ] `node --test src/lib/*.test.js` (validator tests)
 - [ ] `npm run build` completes with no errors
 - [ ] `npx wrangler pages dev dist`, then check with curl: POST a valid and an invalid body to `http://localhost:8788/api/enquiry`, and open `http://localhost:8788/go/wa?s=Errands` (should redirect to WhatsApp)
 - [ ] Submit the real form once on the deployed site: a row appears in D1 and the alert email arrives

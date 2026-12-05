@@ -1,12 +1,13 @@
 ---
 import "../styles/global.css";
-import { site } from "../config/site";
+import { site, type Lang } from "../config/site";
 
 interface Props {
   title: string;
   description: string;
+  lang?: Lang;
 }
-const { title, description } = Astro.props;
+const { title, description, lang = "en" } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://saarathi.com.np");
 const ogImage = new URL("/og-image.png", Astro.site ?? "https://saarathi.com.np");
@@ -26,7 +27,7 @@ const localBusinessLd = {
 };
 ---
 
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -48,14 +49,13 @@ const localBusinessLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Mukta:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
   </head>
-  <body class="font-body text-body">
+  <body class:list={["text-body", lang === "ne" ? "font-nepali" : "font-body"]}>
     <slot />
   </body>
 </html>

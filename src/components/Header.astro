@@ -1,64 +1,114 @@
 ---
 import Logo from "./Logo.astro";
-import { waLink } from "../config/site";
+import { site, waLink, type Lang } from "../config/site";
 
-const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#trust", label: "Why trust us" },
-  { href: "#faq", label: "FAQ" },
-];
+const { lang = "en" } = Astro.props as { lang?: Lang };
+
+const T = {
+  en: {
+    nav: ["Services", "How it works", "Why trust us", "FAQ"],
+    cta: "Chat on WhatsApp",
+    menu: "Open menu",
+    switchLabel: "नेपाली",
+    switchHref: "/ne/",
+    home: "/",
+    banner: `Next cargo day: Kathmandu → ${site.cargoDay.country} · book by ${site.cargoDay.cutoffDate}`,
+  },
+  ne: {
+    nav: ["सेवाहरू", "कसरी काम गर्छ", "किन विश्वास गर्ने", "प्रश्नोत्तर"],
+    cta: "WhatsApp मा कुरा गर्नुहोस्",
+    menu: "मेनु खोल्नुहोस्",
+    switchLabel: "English",
+    switchHref: "/",
+    home: "/ne/",
+    banner: `अर्को कार्गो दिन: काठमाडौं → ${site.cargoDay.country} · ${site.cargoDay.cutoffDate} भित्र बुक गर्नुहोस्`,
+  },
+}[lang];
+
+const navLinks = ["#services", "#how-it-works", "#trust", "#faq"].map((href, i) => ({
+  href,
+  label: T.nav[i],
+}));
 ---
+
+<a
+  id="cargo-banner"
+  href="#combine-ship"
+  data-hide-after={site.cargoDay.hideAfter}
+  class="block bg-accent px-4 py-2 text-center text-xs font-bold text-brand sm:text-sm"
+>
+  {T.banner} &rarr;
+</a>
 
 <header class="sticky top-0 z-50 bg-white shadow">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="flex items-center gap-2 font-heading text-lg font-bold text-brand">
+    <a href={T.home} class="flex items-center gap-2 font-heading text-lg font-bold text-brand">
       <Logo variant="light" size={36} />
       Saarathi
     </a>
 
     <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
       {navLinks.map((link) => (
-        <a href={link.href} class="text-sm font-semibold text-brand hover:text-brand-light">
+        <a href={link.href} class="py-2 text-sm font-semibold text-brand hover:text-brand-light">
           {link.label}
         </a>
       ))}
     </nav>
 
-    <a
-      href={waLink()}
-      class="hidden shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:brightness-95 md:inline-block"
-    >
-      Chat on WhatsApp
-    </a>
+    <div class="flex items-center gap-2">
+      <a
+        href={T.switchHref}
+        lang={lang === "en" ? "ne" : "en"}
+        class:list={[
+          "flex h-11 items-center rounded-full px-3 text-sm font-semibold text-brand hover:bg-bg-light",
+          lang === "en" && "font-nepali",
+        ]}
+      >
+        {T.switchLabel}
+      </a>
 
-    <details class="relative md:hidden">
-      <summary
-        class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-brand/20"
-        aria-label="Open menu"
+      <a
+        href={waLink()}
+        class="hidden shrink-0 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-brand hover:brightness-95 md:inline-block"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" class="text-brand">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </summary>
-      <nav
-        class="absolute right-0 top-12 flex w-56 flex-col gap-3 rounded-2xl border border-brand/10 bg-white px-4 py-4 shadow-lg"
-        aria-label="Mobile"
-      >
-        {navLinks.map((link) => (
-          <a href={link.href} class="text-sm font-semibold text-brand">
-            {link.label}
-          </a>
-        ))}
-        <a
-          href={waLink()}
-          class="rounded-full bg-accent px-5 py-2 text-center text-sm font-bold text-white"
+        {T.cta}
+      </a>
+
+      <details id="mobile-menu" class="relative md:hidden">
+        <summary
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-brand/20"
+          aria-label={T.menu}
         >
-          Chat on WhatsApp
-        </a>
-      </nav>
-    </details>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" class="text-brand">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </summary>
+        <nav
+          class="absolute right-0 top-13 flex w-60 flex-col rounded-2xl border border-brand/10 bg-white p-2 shadow-lg"
+          aria-label="Mobile"
+        >
+          {navLinks.map((link) => (
+            <a href={link.href} class="rounded-xl px-3 py-3 text-sm font-semibold text-brand hover:bg-bg-light">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
+
+<script>
+  // Close the mobile menu after a link is tapped, or when tapping outside it.
+  const menu = document.getElementById("mobile-menu") as HTMLDetailsElement | null;
+  menu?.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  document.addEventListener("click", (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+
+  // Hide the cargo banner once its booking cutoff has passed (the site is static, so check in the browser).
+  const banner = document.getElementById("cargo-banner");
+  if (banner && Date.now() >= Date.parse(banner.dataset.hideAfter ?? "")) banner.remove();
+</script>

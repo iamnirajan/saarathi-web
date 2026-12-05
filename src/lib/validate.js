@@ -28,8 +28,13 @@ export function validateEnquiry(data) {
     errors.country = "Please select your country.";
   }
 
-  if (!data.whatsapp || !String(data.whatsapp).trim()) {
+  // Count digits, not characters: the form prefills a bare dial code ("+81 ") when a country is picked.
+  // 7–15 digits covers the shortest real numbers up to the E.164 maximum.
+  const phoneDigits = String(data.whatsapp ?? "").replace(/\D/g, "").length;
+  if (phoneDigits === 0) {
     errors.whatsapp = "WhatsApp number is required.";
+  } else if (phoneDigits < 7 || phoneDigits > 15) {
+    errors.whatsapp = "Enter your full WhatsApp number, with country code.";
   }
 
   if (data.email && !EMAIL_RE.test(String(data.email).trim())) {
@@ -41,8 +46,8 @@ export function validateEnquiry(data) {
   }
 
   const details = data.details ? String(data.details).trim() : "";
-  if (details.length < 20 || details.length > 1000) {
-    errors.details = "Please write 20–1000 characters describing your request.";
+  if (details.length < 10 || details.length > 1000) {
+    errors.details = "Please tell us a little more (10–1000 characters).";
   }
 
   if (data.preferredContact !== "whatsapp" && data.preferredContact !== "email") {

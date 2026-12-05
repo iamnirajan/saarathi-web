@@ -1,52 +1,61 @@
 ---
 import { icons } from "../data/icons";
+import type { Lang } from "../config/site";
 
-const steps = [
-  {
-    icon: "chat",
-    label: "STEP 1",
-    title: "Message us on WhatsApp",
-    text: "Tell us what you need done in Nepal.",
+const { lang = "en" } = Astro.props as { lang?: Lang };
+
+// Order matches the BRD job flow: quote and payment come before any spending.
+const T = {
+  en: {
+    heading: "How it works",
+    step: (n: number) => `STEP ${n}`,
+    steps: [
+      ["Message us on WhatsApp", "Tell us what you need done in Nepal."],
+      ["Agree the price, then pay", "A clear quote in writing. You pay before we spend anything."],
+      ["We do it, with photo proof", "Photos and receipts at every step, sent to you."],
+    ],
   },
-  {
-    icon: "camera",
-    label: "STEP 2",
-    title: "We get it done",
-    text: "Photo proof at every step, along the way.",
+  ne: {
+    heading: "कसरी काम गर्छ",
+    step: (n: number) => `चरण ${["१", "२", "३"][n - 1]}`,
+    steps: [
+      ["WhatsApp मा सन्देश पठाउनुहोस्", "नेपालमा के काम गर्नुपर्ने हो, भन्नुहोस्।"],
+      ["मूल्य तय गर्नुहोस्, अनि भुक्तानी", "लिखित रूपमा स्पष्ट मूल्य। हामीले खर्च गर्नुअघि तपाईं भुक्तानी गर्नुहुन्छ।"],
+      ["हामी काम गर्छौं, फोटो प्रमाणसहित", "हरेक चरणको फोटो र रसिद तपाईंलाई पठाइन्छ।"],
+    ],
   },
-  {
-    icon: "card",
-    label: "STEP 3",
-    title: "Pay safely from abroad",
-    text: "A clear price, agreed before we start.",
-  },
-] as const;
+}[lang];
+
+const stepIcons = ["chat", "card", "camera"] as const;
 ---
 
-<section id="how-it-works" class="bg-brand px-4 py-16 text-white">
+<section id="how-it-works" class="scroll-mt-20 bg-brand px-4 py-14 text-white">
   <div class="mx-auto max-w-6xl">
-    <h2 class="text-center text-3xl font-extrabold">How it works</h2>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      {steps.map((step) => (
-        <div class="rounded-2xl bg-white p-6 text-center text-brand">
-          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+    <h2 class="text-3xl font-bold">{T.heading}</h2>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      {T.steps.map(([title, text], i) => (
+        <li class="flex gap-4 rounded-2xl bg-white p-5 text-brand md:flex-col">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent">
             <svg
               viewBox="0 0 24 24"
-              width="26"
-              height="26"
+              width="24"
+              height="24"
               fill="none"
-              stroke="#ffffff"
+              stroke="#0B2E5C"
               stroke-width="2.2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              set:html={icons[step.icon]}
+              aria-hidden="true"
+              set:html={icons[stepIcons[i]]}
             />
           </div>
-          <p class="mt-4 text-xs font-bold tracking-wide text-accent-text">{step.label}</p>
-          <p class="mt-1 font-heading text-lg font-bold">{step.title}</p>
-          <p class="mt-2 text-sm text-body/80">{step.text}</p>
-        </div>
+          <div>
+            <p class="text-xs font-bold tracking-wide text-accent-text">{T.step(i + 1)}</p>
+            <p class="mt-1 font-heading text-lg font-bold">{title}</p>
+            <p class="mt-1 text-sm text-body/80">{text}</p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>

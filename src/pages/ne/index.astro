@@ -1,0 +1,33 @@
+---
+// Nepali version of the home page (FR-9). Same components, lang="ne".
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Hero from "../../components/Hero.astro";
+import Services from "../../components/Services.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import Trust from "../../components/Trust.astro";
+import Faq from "../../components/Faq.astro";
+import EnquiryForm from "../../components/EnquiryForm.astro";
+import Footer from "../../components/Footer.astro";
+import MobileBar from "../../components/MobileBar.astro";
+
+const lang = "ne";
+---
+
+<Base
+  lang={lang}
+  title="सारथी - नेपालमा तपाईंको भरपर्दो हात"
+  description="विदेशमा बस्ने नेपालीहरूका लागि नेपालमा कागजपत्र, पार्सल, किनमेल र घरको हेरचाह। WhatsApp मा सन्देश पठाउनुहोस्, हरेक चरणमा फोटो प्रमाणसहित।"
+>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Services lang={lang} />
+    <HowItWorks lang={lang} />
+    <Trust lang={lang} />
+    <Faq lang={lang} />
+    <EnquiryForm lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <MobileBar lang={lang} />
+</Base>

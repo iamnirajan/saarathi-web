@@ -14,10 +14,18 @@
 }
 
 body {
-  font-family: var(--font-body);
   color: var(--color-body);
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
+html {
+  scroll-behavior: smooth;
+}
+
+/* Nepali pages: Devanagari needs Mukta everywhere, headings included. */
+:lang(ne) h1, :lang(ne) h2, :lang(ne) h3, :lang(ne) h4, :lang(ne) .font-heading {
+  font-family: var(--font-nepali);
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }

@@ -10,9 +10,11 @@ export const site = {
   whatsappNumber: "9779860559045",
   email: "asksaarathi@gmail.com",
   responseTime: "within 4 hours", // shown after a form submit; BRD open question #3
+  responseTimeNe: "४ घण्टाभित्र",
 
   // Nepal is UTC+5:45. Shown so customers abroad know when to expect a reply.
   replyHours: "We reply 8am–9pm Nepal time (NPT)",
+  replyHoursNe: "हामी नेपाल समय बिहान ८ देखि राति ९ बजेसम्म जवाफ दिन्छौं",
 
   social: {
     facebook: "",
@@ -28,7 +30,18 @@ export const site = {
     country: "Japan",
     cutoffDate: "20 December 2026",
     shipDate: "28 December 2026",
+    hideAfter: "2026-12-21", // ISO date; the top banner hides itself from this day
   },
+
+  // Trust section extras. Each one stays hidden until filled in.
+  founder: {
+    name: "", // e.g. "Nirajan"
+    photo: "", // e.g. "/founder.jpg" (put the file in public/)
+  },
+  jobsDone: 0, // shown as a stat once > 0
+  // Real customer quotes only, with their permission. Example shape:
+  // { quote: "Got my transcript in 3 days, with photos.", name: "Sita", place: "Tokyo" }
+  testimonials: [] as { quote: string; name: string; place: string }[],
 
   turnstileSiteKey: "0x4AAAAAAGg8wQTNeLgCGKeP",
 
@@ -43,6 +56,7 @@ export const site = {
     "Saudi Arabia",
     "Malaysia",
     "South Korea",
+    "Nepal", // secondary audience: people elsewhere in Nepal needing Kathmandu tasks
     "Other",
   ],
 } as const;
@@ -56,3 +70,5 @@ export function waLink(serviceLabel?: string) {
   if (serviceLabel) params.set("s", serviceLabel);
   return `/go/wa?${params.toString()}`;
 }
+
+export type Lang = "en" | "ne";

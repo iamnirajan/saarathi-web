@@ -1,72 +1,121 @@
 ---
 import { icons } from "../data/icons";
-import { site } from "../config/site";
+import { site, type Lang } from "../config/site";
 
-const points = [
-  {
-    icon: "shieldCheck",
-    title: "Registered company",
-    text: `Reg. No. ${site.registrationNo} · PAN ${site.pan}`,
-    show: Boolean(site.registrationNo),
+const { lang = "en" } = Astro.props as { lang?: Lang };
+
+const T = {
+  en: {
+    heading: "Why trust us",
+    exampleLabel: "Example of a job update",
+    msgs: ["At the office now. Token no. 42.", "Documents collected. Couriering to Sydney today, receipt below."],
+    photoCaption: "Photo · office counter",
+    receipt: "Receipt.pdf",
+    jobs: "jobs done",
+    founderLine: "Founder. You talk to me directly.",
+    points: [
+      ["shieldCheck", "Registered company", `Reg. No. ${site.registrationNo} · PAN ${site.pan}`, Boolean(site.registrationNo)],
+      ["shieldCheck", "Verified runners", "Police-verified, ID on file.", true],
+      ["camera", "Photo proof", "Every step, every receipt, sent to you.", true],
+      ["boxCheck", "Every item checked", "Legal items only, approved in writing.", true],
+      ["chat", "You talk to the founder", `No call centre. ${site.replyHours}.`, true],
+      ["card", "Clear price, no surprises", "You approve the cost in writing before we spend anything.", true],
+    ],
   },
-  {
-    icon: "shieldCheck",
-    title: "Verified runners",
-    text: "Police-verified, ID on file.",
-    show: true,
+  ne: {
+    heading: "किन विश्वास गर्ने",
+    exampleLabel: "कामको अपडेटको उदाहरण",
+    msgs: ["अहिले कार्यालयमा छु। टोकन नं. ४२।", "कागजपत्र लिइयो। आज सिड्नी कुरियर गर्दैछु, रसिद तल छ।"],
+    photoCaption: "फोटो · कार्यालय काउन्टर",
+    receipt: "रसिद.pdf",
+    jobs: "काम सम्पन्न",
+    founderLine: "संस्थापक। तपाईं सिधै मसँग कुरा गर्नुहुन्छ।",
+    points: [
+      ["shieldCheck", "दर्ता भएको कम्पनी", `दर्ता नं. ${site.registrationNo} · PAN ${site.pan}`, Boolean(site.registrationNo)],
+      ["shieldCheck", "प्रमाणित कर्मचारी", "प्रहरीबाट प्रमाणित, परिचयपत्र हामीसँग सुरक्षित।", true],
+      ["camera", "फोटो प्रमाण", "हरेक चरण, हरेक रसिद, तपाईंलाई पठाइन्छ।", true],
+      ["boxCheck", "हरेक सामान जाँचिन्छ", "कानुनी सामान मात्र, लिखित स्वीकृतिसहित।", true],
+      ["chat", "सिधै संस्थापकसँग कुरा", `कल सेन्टर छैन। ${site.replyHoursNe}।`, true],
+      ["card", "स्पष्ट मूल्य, कुनै आश्चर्य छैन", "हामीले खर्च गर्नुअघि तपाईं लिखित रूपमा मूल्य स्वीकृत गर्नुहुन्छ।", true],
+    ],
   },
-  {
-    icon: "camera",
-    title: "Photo proof",
-    text: "Every step, every receipt, sent to you.",
-    show: true,
-  },
-  {
-    icon: "boxCheck",
-    title: "Every item checked",
-    text: "Legal items only, approved in writing.",
-    show: true,
-  },
-  {
-    icon: "chat",
-    title: "You talk to the founder",
-    text: `No call centre. ${site.replyHours}.`,
-    show: true,
-  },
-  {
-    icon: "card",
-    title: "Clear price, no surprises",
-    text: "You approve the cost in writing before we spend anything.",
-    show: true,
-  },
-] as const;
+}[lang];
+
+const points = T.points.filter((p) => p[3]) as [keyof typeof icons, string, string, boolean][];
 ---
 
-<section id="trust" class="bg-white px-4 py-16">
+<section id="trust" class="scroll-mt-20 bg-white px-4 py-14">
   <div class="mx-auto max-w-5xl">
-    <h2 class="text-center text-3xl font-extrabold text-brand">Why trust us</h2>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2">
-      {points.filter((p) => p.show).map((point) => (
-        <div class="flex gap-4 rounded-2xl bg-bg-light p-5">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand">
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="#F4A300"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              set:html={icons[point.icon]}
-            />
+    <h2 class="text-3xl font-bold text-brand">{T.heading}</h2>
+
+    <div class="mt-8 grid gap-10 md:grid-cols-2 md:items-start">
+      <!-- What proof looks like. Clearly labelled as an example, not a real customer job. -->
+      <figure class="mx-auto w-full max-w-sm">
+        <figcaption class="mb-2 text-xs font-bold tracking-wide text-accent-text uppercase">{T.exampleLabel}</figcaption>
+        <div class="overflow-hidden rounded-3xl border border-brand/10 bg-[#EFEAE2] shadow-lg">
+          <div class="flex items-center gap-2 bg-brand px-4 py-3 text-white">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white font-heading text-sm font-bold text-brand">S</span>
+            <span class="font-heading text-sm font-bold">Saarathi</span>
           </div>
-          <div>
-            <p class="font-heading font-bold text-brand">{point.title}</p>
-            <p class="mt-1 text-sm text-body/80">{point.text}</p>
+          <div class="space-y-2 p-4 text-sm text-[#111B21]">
+            <p class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">{T.msgs[0]} <span class="ml-1 text-[11px] text-black/60">10:42</span></p>
+            <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white p-1.5 shadow-sm">
+              <div class="flex h-32 flex-col items-center justify-center gap-1 rounded-xl bg-gradient-to-br from-brand-light/30 to-brand/40 text-brand">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.camera} />
+                <span class="text-xs font-semibold">{T.photoCaption}</span>
+              </div>
+              <p class="px-1.5 pt-1.5">{T.msgs[1]} <span class="ml-1 text-[11px] text-black/60">11:15</span></p>
+            </div>
+            <p class="flex max-w-[85%] items-center gap-2 rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#B45F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.document} />
+              <span class="font-semibold">{T.receipt}</span>
+            </p>
           </div>
         </div>
-      ))}
+      </figure>
+
+      <div>
+        {site.founder.photo && (
+          <div class="mb-6 flex items-center gap-4 rounded-2xl bg-bg-light p-4">
+            <img src={site.founder.photo} alt={site.founder.name} width="64" height="64" class="h-16 w-16 rounded-full object-cover" loading="lazy" />
+            <div>
+              <p class="font-heading font-bold text-brand">{site.founder.name}</p>
+              <p class="text-sm text-body/80">{T.founderLine}</p>
+            </div>
+          </div>
+        )}
+
+        {site.jobsDone > 0 && (
+          <p class="mb-6 font-heading text-brand">
+            <span class="text-4xl font-bold">{site.jobsDone}</span> <span class="font-semibold">{T.jobs}</span>
+          </p>
+        )}
+
+        <ul class="space-y-5">
+          {points.map(([icon, title, text]) => (
+            <li class="flex gap-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#F4A300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} />
+              </span>
+              <span>
+                <span class="block font-heading font-bold text-brand">{title}</span>
+                <span class="block text-sm text-body/80">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
+
+    {site.testimonials.length > 0 && (
+      <div class="mt-12 grid gap-4 md:grid-cols-2">
+        {site.testimonials.map((t) => (
+          <blockquote class="rounded-2xl bg-bg-light p-5">
+            <p class="text-brand">“{t.quote}”</p>
+            <footer class="mt-2 text-sm font-semibold text-body/80">{t.name}, {t.place}</footer>
+          </blockquote>
+        ))}
+      </div>
+    )}
   </div>
 </section>

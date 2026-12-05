@@ -1,49 +1,83 @@
 ---
-import { waLink } from "../config/site";
+import { waLink, type Lang } from "../config/site";
+
+const { lang = "en" } = Astro.props as { lang?: Lang };
+
+const T = {
+  en: {
+    ask: "Dai, can you collect my documents and courier them to Sydney?",
+    reply: "Sorry, super busy this week... let's ask Saarathi.",
+    small: "Don't ask a favour.",
+    big: "Ask Saarathi.",
+    alt: "साथीलाई होइन, सारथीलाई।",
+    altLang: "ne",
+    tagline: "Your Trusted Hand in Nepal",
+    desc: "Errands, parcels, shopping and home care in Nepal, for Nepalis living abroad. Photo proof at every step.",
+    cta: "Chat on WhatsApp",
+    quote: "Get a free quote",
+    inNepal: "Live in Nepal, outside Kathmandu? We can help with Kathmandu tasks too.",
+  },
+  ne: {
+    ask: "दाइ, मेरो कागजपत्र लिएर सिड्नी कुरियर गरिदिन मिल्छ?",
+    reply: "माफ गर, यो हप्ता धेरै व्यस्त छु... सारथीलाई भनौं न।",
+    small: "साथीलाई होइन,",
+    big: "सारथीलाई।",
+    alt: "Don't ask a favour. Ask Saarathi.",
+    altLang: "en",
+    tagline: "नेपालमा तपाईंको भरपर्दो हात",
+    desc: "विदेशमा बस्ने नेपालीहरूका लागि नेपालमा कागजपत्र, पार्सल, किनमेल र घरको हेरचाह। हरेक चरणमा फोटो प्रमाणसहित।",
+    cta: "WhatsApp मा कुरा गर्नुहोस्",
+    quote: "निःशुल्क मूल्य जान्नुहोस्",
+    inNepal: "नेपालमै, काठमाडौं बाहिर बस्नुहुन्छ? काठमाडौंका काममा हामी तपाईंलाई पनि सघाउँछौं।",
+  },
+}[lang];
 ---
 
-<section class="relative overflow-hidden bg-gradient-to-b from-brand to-brand-light px-4 pb-20 pt-14 text-white">
+<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-brand to-brand-light px-4 pb-14 pt-10 text-white md:pb-20 md:pt-14">
   <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 md:flex-row">
-    <div class="w-full max-w-md md:w-1/2">
-      <div class="mb-2 flex justify-start">
-        <p class="max-w-[75%] rounded-2xl rounded-br-sm bg-[#2B7BE0] px-4 py-2 text-sm text-white shadow">
-          Dai, can you collect my transcript from TU this week?
+    <div class="w-full max-w-lg md:w-1/2">
+      <!-- Chat as it looks on your own phone: your message on the right, the reply on the left. -->
+      <div class="flex justify-end">
+        <p class="max-w-[80%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] px-4 py-2 text-sm text-[#111B21] shadow">
+          {T.ask}
         </p>
       </div>
-      <div class="flex justify-end">
-        <p class="max-w-[75%] rounded-2xl rounded-bl-sm bg-white px-4 py-2 text-sm text-brand shadow">
-          Sorry, super busy this week... let's ask Saarathi.
+      <div class="mt-2 flex justify-start">
+        <p class="max-w-[80%] rounded-2xl rounded-tl-sm bg-white px-4 py-2 text-sm text-[#111B21] shadow">
+          {T.reply}
         </p>
       </div>
 
       <h1 class="mt-8 font-heading leading-tight">
-        <span class="block text-lg font-semibold text-[#9DB3CF]">Don't ask a favour.</span>
-        <span class="block text-4xl font-extrabold text-accent sm:text-5xl">Ask Saarathi.</span>
+        <span class="block text-lg font-semibold text-[#9DB3CF]">{T.small}</span>
+        <span class="block text-4xl font-bold text-accent sm:text-5xl">{T.big}</span>
       </h1>
-      <p class="mt-2 font-nepali text-lg text-white/90">साथीलाई होइन, सारथीलाई।</p>
+      <p lang={T.altLang} class:list={["mt-1 text-base text-white/80", T.altLang === "ne" && "font-nepali"]}>{T.alt}</p>
 
-      <p class="mt-6 text-sm font-semibold tracking-wide text-white/80">
-        Documents &bull; Parcels &bull; Home care &bull; Pickup &amp; Drop
-      </p>
+      <p class="mt-5 font-heading text-xl font-bold">{T.tagline}</p>
+      <p class="mt-2 text-white/85">{T.desc}</p>
 
-      <div class="mt-6 flex flex-wrap gap-3">
+      <div class="mt-6 grid gap-3 sm:flex sm:flex-wrap">
         <a
           href={waLink()}
-          class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+          class="rounded-full bg-accent px-6 py-3.5 text-center text-sm font-bold text-brand hover:brightness-95"
         >
-          Chat on WhatsApp
+          {T.cta}
         </a>
         <a
           href="#enquire"
-          class="rounded-full border-2 border-white px-6 py-3 text-sm font-bold text-white hover:bg-white/10"
+          class="rounded-full border-2 border-white px-6 py-3 text-center text-sm font-bold text-white hover:bg-white/10"
         >
-          Get a free quote
+          {T.quote}
         </a>
       </div>
+      <a href="#faq-nepal" class="mt-5 inline-block text-sm text-white/80 underline decoration-white/40 underline-offset-4 hover:text-white">
+        {T.inNepal}
+      </a>
     </div>
 
-    <div class="w-full md:w-1/2" aria-hidden="true">
-      <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true">
+    <div class="hidden w-full md:block md:w-1/2" aria-hidden="true">
+      <svg viewBox="0 0 400 260" class="w-full">
         <polygon points="0,180 120,60 220,180" fill="#ffffff" opacity="0.12" />
         <polygon points="140,190 260,80 400,190" fill="#ffffff" opacity="0.1" />
         <rect x="0" y="195" width="400" height="10" fill="#1D5CA6" opacity="0.6" />

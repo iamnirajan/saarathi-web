@@ -26,10 +26,17 @@ test("required fields are enforced", () => {
   }
 });
 
-test("details must be 20-1000 chars", () => {
+test("details must be 10-1000 chars", () => {
   assert.ok(validateEnquiry({ ...valid, details: "too short" }).errors.details);
   assert.ok(validateEnquiry({ ...valid, details: "x".repeat(1001) }).errors.details);
-  assert.deepEqual(validateEnquiry({ ...valid, details: "x".repeat(20) }).errors.details, undefined);
+  assert.deepEqual(validateEnquiry({ ...valid, details: "x".repeat(10) }).errors.details, undefined);
+});
+
+test("whatsapp must be a full number, not just a dial code", () => {
+  assert.ok(validateEnquiry({ ...valid, whatsapp: "+81 " }).errors.whatsapp);
+  assert.ok(validateEnquiry({ ...valid, whatsapp: "+977" }).errors.whatsapp);
+  assert.ok(validateEnquiry({ ...valid, whatsapp: "+1 234 567 890 123 456" }).errors.whatsapp);
+  assert.equal(validateEnquiry({ ...valid, whatsapp: "+977 9812345678" }).errors.whatsapp, undefined);
 });
 
 test("email is optional but validated when present", () => {

@@ -11,11 +11,23 @@ export interface Service {
   bullets: string[];
   rules?: string[]; // Pack & Carry mandatory rules
   neverCarry?: string[]; // Pack & Carry "never carry" list
+  // Nepali copy for /ne/. Rules and the never-carry list stay English: they are legal terms (see /terms).
+  ne: { headline: string; summary: string; bullets: string[] };
 }
 
 export const services: Service[] = [
   {
     slug: "errands",
+    ne: {
+      headline: "ट्रान्सक्रिप्ट, प्रहरी रिपोर्ट, मालपोत, बिल – हामी गरिदिन्छौं।",
+      summary: "हामी कार्यालय जान्छौं, लाइनमा बस्छौं र हरेक चरणको फोटो प्रमाण पठाउँछौं।",
+      bullets: [
+        "विश्वविद्यालय र कार्यालयबाट ट्रान्सक्रिप्ट, चारित्रिक प्रमाणपत्र र अन्य कागजपत्र",
+        "प्रहरी रिपोर्ट, वडा कार्यालयको काम, नोटरी र अनुवाद",
+        "बिल भुक्तानी: बिजुली, खानेपानी, इन्टरनेट, मालपोत",
+        "अख्तियारनामा चाहिने सरकारी काम, हाम्रो साझेदार वकिलमार्फत",
+      ],
+    },
     anchor: "errands",
     title: "Errands",
     tag: "ERRANDS",
@@ -32,21 +44,42 @@ export const services: Service[] = [
   },
   {
     slug: "pickup-drop",
+    ne: {
+      headline: "साथीले पार्सल ल्याइदियो? हामी लिएर पुर्‍याइदिन्छौं।",
+      summary: "काठमाडौं उपत्यकाभित्र हामी आफैं पुर्‍याउँछौं, अन्य सहरमा कुरियरबाट। लिँदा र पुर्‍याउँदा फोटोसहित।",
+      bullets: [
+        "काठमाडौं उपत्यकाभित्र जहाँसुकै पार्सल लिने र पुर्‍याउने",
+        "उपत्यका बाहिर? साझेदार कुरियरमार्फत नेपालका अन्य सहरमा पठाउँछौं, ट्र्याकिङ नम्बरसहित",
+        "एयरपोर्ट, साथीको घर वा होटलबाट",
+        "लिँदा र पुर्‍याउँदा (वा कुरियरलाई बुझाउँदा) फोटो",
+      ],
+    },
     anchor: "pickup-drop",
     title: "Pickup & Drop",
     tag: "PICKUP & DROP",
     icon: "truck",
     headline: "Friend brought a parcel? We collect and deliver it.",
     summary:
-      "Anywhere in the Kathmandu Valley, with photos at pickup and at drop-off.",
+      "We deliver anywhere in the Kathmandu Valley ourselves, and to other cities by courier. Photos at pickup and drop-off.",
     bullets: [
       "Collect and deliver parcels anywhere in the Kathmandu Valley",
+      "Outside the valley? We send it to other cities in Nepal through a partner courier, with the tracking number",
       "From the airport, a friend's home or a hotel",
-      "A photo at pickup and at drop-off",
+      "A photo at pickup and at drop-off (or at hand-over to the courier)",
     ],
   },
   {
     slug: "pack-carry",
+    ne: {
+      headline: "साथी फर्किँदै हुनुहुन्छ? २–३ केजी उहाँसँगै पठाउनुहोस्।",
+      summary: "हामी तपाईंको परिवारबाट सामान लिन्छौं, हरेक सामान जाँच्छौं, प्याक गरेर हस्तान्तरण गर्छौं। यात्री र प्राप्तकर्ता दुवैको स्वीकृतिसहित।",
+      bullets: [
+        "तपाईंको सहरतिर पहिल्यै उड्दै गरेका साथी वा आफन्तका लागि (२–३ केजी)",
+        "हरेक सामान खोलेर जाँचिन्छ र फोटो खिचिन्छ",
+        "दुवै पक्षले लिखित रूपमा स्वीकृत गरेको सामानको सूची",
+        "यात्रीकै अगाडि प्याक गरिन्छ — कहिल्यै सिल गरिएको बाकस होइन",
+      ],
+    },
     anchor: "pack-carry",
     title: "Pack & Carry",
     tag: "PACK & CARRY",
@@ -79,6 +112,16 @@ export const services: Service[] = [
   },
   {
     slug: "combine-ship",
+    ne: {
+      headline: "५ केजी? २२ केजी? हामी पार्सल मिलाएर सँगै पठाउँछौं।",
+      summary: "परिवारका पार्सल र काठमाडौंमा हामीले किनिदिएका सामान – प्याक गरेर कुरियरबाट सस्तो दरमा पठाइन्छ।",
+      bullets: [
+        "धेरै परिवारका पार्सल मिलाउने, वा काठमाडौंको किनमेल थप्ने",
+        "साझेदार कुरियर वा कार्गो कम्पनीमार्फत थोक दरमा पठाइन्छ",
+        "हरेक देशका लागि मासिक \"कार्गो दिन\", बुकिङको अन्तिम मितिसहित",
+        "हरेक सामान गन्तव्य देशको आयात नियमअनुसार जाँचिन्छ",
+      ],
+    },
     anchor: "combine-ship",
     title: "Combine & Ship",
     tag: "COMBINE & SHIP",
@@ -95,6 +138,16 @@ export const services: Service[] = [
   },
   {
     slug: "shop-ship",
+    ne: {
+      headline: "नेपाली लुगा र सामान, विदेशमै पठाइदिन्छौं।",
+      summary: "कुर्ता सुरुवाल, ढाका टोपी, पश्मिना र अरू – भिडियो कलमा तपाईंसँगै छानेर।",
+      bullets: [
+        "व्यक्तिगत किनमेल: नेपाली लुगा, ढाका टोपी, पश्मिना, मसला, चाडपर्वका सामान",
+        "किन्नुअघि भिडियो कलमा सामान देखाउँछौं",
+        "Combine & Ship वा कार्गो साझेदारमार्फत पठाइन्छ",
+        "दशैं, तिहार, तीज र नयाँ वर्षअघि सामूहिक अर्डर",
+      ],
+    },
     anchor: "shop-ship",
     title: "Shop & Ship",
     tag: "SHOP & SHIP",
@@ -111,6 +164,16 @@ export const services: Service[] = [
   },
   {
     slug: "home-care",
+    ne: {
+      headline: "तपाईंको घर टाढा छ। हामी छैनौं।",
+      summary: "मासिक भ्रमण, बिल भुक्तानी, मर्मत र CCTV – फोटो अपडेटसहित।",
+      bullets: [
+        "मासिक भ्रमण योजना: घरको जाँच, फोटो र छोटो रिपोर्ट",
+        "बिल र शुल्क: बिजुली-पानी, मालपोत र अन्य शुल्क, रसिदसहित",
+        "भरपर्दा साझेदार प्लम्बर, इलेक्ट्रिसियन र पेन्टरमार्फत मर्मत",
+        "CCTV जडान र मासिक जाँच, तपाईंको घर-जग्गा मात्र",
+      ],
+    },
     anchor: "home-care",
     title: "Home Care",
     tag: "HOME CARE",

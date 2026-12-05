@@ -1,5 +1,7 @@
 ---
-import { site, waLink } from "../config/site";
+import { site, waLink, type Lang } from "../config/site";
+
+const { lang = "en" } = Astro.props as { lang?: Lang };
 
 const serviceOptions = [
   { value: "errands", label: "Errands" },
@@ -10,191 +12,268 @@ const serviceOptions = [
   { value: "home-care", label: "Home Care" },
   { value: "other", label: "Other" },
 ];
+
+// Dial codes for the country list in site.ts; prefilled into the WhatsApp field when it is empty.
+const dialCodes: Record<string, string> = {
+  Japan: "+81",
+  Australia: "+61",
+  UK: "+44",
+  USA: "+1",
+  Canada: "+1",
+  UAE: "+971",
+  Qatar: "+974",
+  "Saudi Arabia": "+966",
+  Malaysia: "+60",
+  "South Korea": "+82",
+  Nepal: "+977",
+};
+
+const T = {
+  en: {
+    heading: "Get a free quote",
+    sub: `Tell us what you need. ${site.replyHours}.`,
+    guarantee: "Not done right? We fix it free, or refund that job. See our",
+    refund: "refund policy",
+    name: "Full name",
+    country: "Country you live in",
+    selectCountry: "Select a country",
+    whatsapp: "WhatsApp number",
+    whatsappHint: "With country code, e.g. +81 90 1234 5678",
+    service: "Service",
+    selectService: "Select a service",
+    details: "What do you need done?",
+    detailsPh: "e.g. Collect my documents from the ward office and courier them to Sydney",
+    more: "Add more details (optional)",
+    email: "Email",
+    location: "Location in Nepal",
+    contact: "Preferred contact",
+    consent: "I agree to be contacted about this request. See our",
+    privacy: "privacy policy",
+    submit: "Send request",
+    sending: "Sending…",
+    success: `Thanks! We'll message you on WhatsApp ${site.responseTime}.`,
+    chat: "Chat on WhatsApp",
+    instead: "Chat on WhatsApp instead",
+  },
+  ne: {
+    heading: "निःशुल्क मूल्य जान्नुहोस्",
+    sub: `के चाहिन्छ भन्नुहोस्। ${site.replyHoursNe}।`,
+    guarantee: "राम्रोसँग भएन? हामी निःशुल्क सच्याउँछौं, नभए त्यो कामको पैसा फिर्ता। हेर्नुहोस्:",
+    refund: "refund policy",
+    name: "पूरा नाम",
+    country: "तपाईं बस्ने देश",
+    selectCountry: "देश छान्नुहोस्",
+    whatsapp: "WhatsApp नम्बर",
+    whatsappHint: "देशको कोडसहित, जस्तै +81 90 1234 5678",
+    service: "सेवा",
+    selectService: "सेवा छान्नुहोस्",
+    details: "के काम गर्नुपर्ने हो?",
+    detailsPh: "जस्तै: वडा कार्यालयबाट मेरो कागजपत्र लिएर सिड्नी कुरियर गरिदिनुहोस्",
+    more: "थप विवरण (ऐच्छिक)",
+    email: "इमेल",
+    location: "नेपालमा ठाउँ",
+    contact: "सम्पर्कको माध्यम",
+    consent: "यस अनुरोधबारे मलाई सम्पर्क गर्न म सहमत छु। हेर्नुहोस्:",
+    privacy: "privacy policy",
+    submit: "अनुरोध पठाउनुहोस्",
+    sending: "पठाउँदै…",
+    success: `धन्यवाद! हामी तपाईंलाई ${site.responseTimeNe} WhatsApp मा सन्देश पठाउनेछौं।`,
+    chat: "WhatsApp मा कुरा गर्नुहोस्",
+    instead: "बरु WhatsApp मा कुरा गर्नुहोस्",
+  },
+}[lang];
+
+const input =
+  "mt-1 w-full rounded-xl border border-brand/20 bg-white px-4 py-3 text-base focus:border-brand-light focus:outline-none focus:ring-2 focus:ring-brand-light/30";
+const label = "block text-sm font-semibold text-brand";
 ---
 
-<section id="enquire" class="scroll-mt-24 bg-white px-4 py-16">
-  <div class="mx-auto max-w-2xl">
-    <h2 class="text-center text-3xl font-extrabold text-brand">Get a free quote</h2>
-    <p class="mt-2 text-center text-body/80">
-      Tell us what you need. {site.replyHours}.
-    </p>
-    <p class="mt-3 text-center text-sm font-semibold text-accent-text">
-      Not done right? We fix it free, or refund that job. See our <a href="/refund-policy" class="underline">refund policy</a>.
+<section id="enquire" class="scroll-mt-20 bg-white px-4 py-14">
+  <div class="mx-auto max-w-xl">
+    <h2 class="text-3xl font-bold text-brand">{T.heading}</h2>
+    <p class="mt-2 text-body/80">{T.sub}</p>
+    <p class="mt-3 text-sm font-semibold text-accent-text">
+      {T.guarantee}{" "}<a href="/refund-policy" class="underline">{T.refund}</a>.
     </p>
 
-    <form id="enquiry-form" class="relative mt-8 space-y-5" novalidate>
+    <form id="enquiry-form" data-lang={lang} class="relative mt-8 space-y-5" novalidate>
       <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label for="website">Leave this field empty</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
       </div>
 
       <div>
-        <label for="name" class="block text-sm font-semibold text-brand">Full name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          aria-describedby="name-error"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
-        />
-        <p id="name-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <label for="name" class={label}>{T.name}</label>
+        <input id="name" name="name" type="text" required autocomplete="name" aria-describedby="name-error" class={input} />
+        <p id="name-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
       <div>
-        <label for="country" class="block text-sm font-semibold text-brand">Country you live in</label>
-        <select
-          id="country"
-          name="country"
-          required
-          aria-describedby="country-error"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
-        >
-          <option value="">Select a country</option>
+        <label for="country" class={label}>{T.country}</label>
+        <select id="country" name="country" required aria-describedby="country-error" class={input}>
+          <option value="">{T.selectCountry}</option>
           {site.countries.map((c) => (
-            <option value={c}>{c}</option>
+            <option value={c} data-dial={dialCodes[c] ?? ""}>{c}</option>
           ))}
         </select>
-        <p id="country-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <p id="country-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
       <div>
-        <label for="whatsapp" class="block text-sm font-semibold text-brand">WhatsApp number</label>
+        <label for="whatsapp" class={label}>{T.whatsapp}</label>
         <input
           id="whatsapp"
           name="whatsapp"
           type="tel"
           required
-          placeholder="+977 98XXXXXXXX"
-          aria-describedby="whatsapp-error"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+          autocomplete="tel"
+          inputmode="tel"
+          placeholder="+81 90 1234 5678"
+          aria-describedby="whatsapp-hint whatsapp-error"
+          class={input}
         />
-        <p id="whatsapp-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <p id="whatsapp-hint" class="mt-1 text-xs text-body/70">{T.whatsappHint}</p>
+        <p id="whatsapp-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
       <div>
-        <label for="email" class="block text-sm font-semibold text-brand">Email <span class="font-normal text-body/60">(optional)</span></label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          aria-describedby="email-error"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
-        />
-        <p id="email-error" class="mt-1 hidden text-sm text-red-600"></p>
-      </div>
-
-      <div>
-        <label for="service-select" class="block text-sm font-semibold text-brand">Service</label>
-        <select
-          id="service-select"
-          name="service"
-          required
-          aria-describedby="service-error"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
-        >
-          <option value="">Select a service</option>
+        <label for="service-select" class={label}>{T.service}</label>
+        <select id="service-select" name="service" required aria-describedby="service-error" class={input}>
+          <option value="">{T.selectService}</option>
           {serviceOptions.map((s) => (
             <option value={s.value}>{s.label}</option>
           ))}
         </select>
-        <p id="service-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <p id="service-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
       <div>
-        <label for="location" class="block text-sm font-semibold text-brand">Location in Nepal <span class="font-normal text-body/60">(optional)</span></label>
-        <input
-          id="location"
-          name="location"
-          type="text"
-          placeholder="e.g. Lalitpur"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
-        />
-      </div>
-
-      <div>
-        <label for="details" class="block text-sm font-semibold text-brand">Details of request</label>
+        <label for="details" class={label}>{T.details}</label>
         <textarea
           id="details"
           name="details"
           required
-          rows="4"
-          minlength="20"
+          rows="3"
           maxlength="1000"
+          placeholder={T.detailsPh}
           aria-describedby="details-error details-counter"
-          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+          class={input}
         ></textarea>
-        <p id="details-counter" class="mt-1 text-xs text-body/60">0 / 1000 characters</p>
-        <p id="details-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <p id="details-counter" class="mt-1 text-right text-xs text-body/70">0 / 1000</p>
+        <p id="details-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
-      <fieldset>
-        <legend class="block text-sm font-semibold text-brand">Preferred contact</legend>
-        <div class="mt-1 flex gap-6">
-          <label class="flex items-center gap-2 text-sm">
-            <input type="radio" name="preferredContact" value="whatsapp" checked class="accent-brand" />
-            WhatsApp
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <input type="radio" name="preferredContact" value="email" class="accent-brand" />
-            Email
-          </label>
+      <details id="more-details" class="group rounded-xl border border-brand/15">
+        <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-brand">
+          {T.more}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-open:rotate-180" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </summary>
+        <div class="space-y-5 px-4 pb-4">
+          <div>
+            <label for="email" class={label}>{T.email}</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" class={input} />
+            <p id="email-error" class="mt-1 hidden text-sm text-red-700"></p>
+          </div>
+
+          <div>
+            <label for="location" class={label}>{T.location}</label>
+            <input id="location" name="nepalLocation" type="text" placeholder="e.g. Lalitpur" class={input} />
+          </div>
+
+          <fieldset>
+            <legend class={label}>{T.contact}</legend>
+            <div class="mt-1 flex gap-2">
+              <label class="flex items-center gap-2 rounded-lg px-2 py-2 text-sm">
+                <input id="preferredContact" type="radio" name="preferredContact" value="whatsapp" checked class="h-4 w-4 accent-brand" />
+                WhatsApp
+              </label>
+              <label class="flex items-center gap-2 rounded-lg px-2 py-2 text-sm">
+                <input type="radio" name="preferredContact" value="email" class="h-4 w-4 accent-brand" />
+                Email
+              </label>
+            </div>
+            <p id="preferredContact-error" class="mt-1 hidden text-sm text-red-700"></p>
+          </fieldset>
         </div>
-        <p id="preferredContact-error" class="mt-1 hidden text-sm text-red-600"></p>
-      </fieldset>
+      </details>
 
       <div>
-        <label class="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="consent" required class="mt-0.5 accent-brand" aria-describedby="consent-error" />
+        <label class="flex items-start gap-3 py-1 text-sm">
+          <input type="checkbox" name="consent" required class="mt-0.5 h-5 w-5 shrink-0 accent-brand" aria-describedby="consent-error" />
           <span>
-            I agree to be contacted about this request. See our
-            <a href="/privacy" class="underline">privacy policy</a>.
+            {T.consent}{" "}<a href="/privacy" class="underline">{T.privacy}</a>.
           </span>
         </label>
-        <p id="consent-error" class="mt-1 hidden text-sm text-red-600"></p>
+        <p id="consent-error" class="mt-1 hidden text-sm text-red-700"></p>
       </div>
 
-      <input type="hidden" name="utm_source" value="" />
-      <input type="hidden" name="utm_campaign" value="" />
+      <!-- interaction-only: invisible for most people, only takes space if Cloudflare needs a challenge. -->
+      <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-appearance="interaction-only"></div>
 
-      <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>
-
-      <div id="form-error" class="hidden rounded-xl bg-red-50 p-4 text-sm text-red-700">
+      <div id="form-error" class="hidden rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">
         <p id="form-error-text"></p>
-        <a href={waLink()} class="mt-2 inline-block font-bold underline">Chat on WhatsApp instead</a>
+        <a href={waLink()} class="mt-2 inline-block font-bold underline">{T.instead}</a>
       </div>
 
       <button
         type="submit"
-        class="w-full rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+        data-sending={T.sending}
+        class="w-full rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-brand hover:brightness-95 disabled:opacity-60"
       >
-        Send request
+        {T.submit}
       </button>
     </form>
 
-    <div id="enquiry-success" class="hidden rounded-2xl bg-bg-light p-8 text-center">
-      <p class="font-heading text-lg font-bold text-brand">Thanks! We'll message you on WhatsApp {site.responseTime}.</p>
+    <div id="enquiry-success" class="hidden rounded-2xl bg-bg-light p-8 text-center" role="status">
+      <p class="font-heading text-lg font-bold text-brand">{T.success}</p>
       <a
         href={waLink()}
-        class="mt-4 inline-block rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+        class="mt-4 inline-block rounded-full bg-accent px-6 py-3 text-sm font-bold text-brand hover:brightness-95"
       >
-        Chat on WhatsApp
+        {T.chat}
       </a>
     </div>
   </div>
 </section>
 
-<script type="module">
+<!-- Turnstile only loads on the page that has the form (not on policy pages). -->
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
   import { validateEnquiry, isHoneypotFilled } from "../lib/validate.js";
 
-  const form = document.getElementById("enquiry-form");
-  const successPanel = document.getElementById("enquiry-success");
-  const formError = document.getElementById("form-error");
-  const formErrorText = document.getElementById("form-error-text");
-  const serviceSelect = document.getElementById("service-select");
-  const detailsField = document.getElementById("details");
-  const detailsCounter = document.getElementById("details-counter");
+  const form = document.getElementById("enquiry-form") as HTMLFormElement;
+  const lang = form.dataset.lang === "ne" ? "ne" : "en";
+  const successPanel = document.getElementById("enquiry-success")!;
+  const formError = document.getElementById("form-error")!;
+  const formErrorText = document.getElementById("form-error-text")!;
+  const serviceSelect = document.getElementById("service-select") as HTMLSelectElement;
+  const countrySelect = document.getElementById("country") as HTMLSelectElement;
+  const phoneField = document.getElementById("whatsapp") as HTMLInputElement;
+  const detailsField = document.getElementById("details") as HTMLTextAreaElement;
+  const detailsCounter = document.getElementById("details-counter")!;
+  const moreDetails = document.getElementById("more-details") as HTMLDetailsElement;
+  const submitButton = form.querySelector("button[type=submit]") as HTMLButtonElement;
   const validServiceValues = Array.from(serviceSelect.options).map((o) => o.value);
+
+  const sendFailed = {
+    en: "Something went wrong sending your request. Please try WhatsApp instead.",
+    ne: "अनुरोध पठाउन समस्या भयो। कृपया WhatsApp मा सन्देश पठाउनुहोस्।",
+  }[lang];
+
+  // validateEnquiry is shared with the server and returns English; on /ne/ show these instead, keyed by field.
+  const errorsNe: Record<string, string> = {
+    name: "पूरा नाम आवश्यक छ।",
+    country: "कृपया आफ्नो देश छान्नुहोस्।",
+    whatsapp: "देशको कोडसहित पूरा WhatsApp नम्बर लेख्नुहोस्।",
+    email: "सही इमेल ठेगाना लेख्नुहोस्।",
+    service: "कृपया सेवा छान्नुहोस्।",
+    details: "कृपया अलि बढी लेख्नुहोस् (१०–१००० अक्षर)।",
+    preferredContact: "हामीले कसरी सम्पर्क गर्ने, छान्नुहोस्।",
+    consent: "कृपया यस अनुरोधबारे सम्पर्क गर्न सहमति दिनुहोस्।",
+  };
 
   // FR-1: preselect service from ?service= on load
   const params = new URLSearchParams(location.search);
@@ -204,14 +283,23 @@ const serviceOptions = [
   }
 
   // Progressive enhancement: in-page "Enquire" links set the service and smooth-scroll.
-  document.querySelectorAll("[data-service]").forEach((link) => {
+  document.querySelectorAll<HTMLAnchorElement>("a[data-service]").forEach((link) => {
     link.addEventListener("click", (event) => {
       const url = new URL(link.href, location.href);
       if (url.pathname !== location.pathname) return;
       event.preventDefault();
-      serviceSelect.value = link.dataset.service;
+      serviceSelect.value = link.dataset.service!;
       document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
     });
+  });
+
+  // Prefill the dial code when a country is picked, unless the person already typed a number.
+  let lastDial = "";
+  countrySelect.addEventListener("change", () => {
+    const dial = countrySelect.selectedOptions[0]?.dataset.dial ?? "";
+    const current = phoneField.value.trim();
+    if (dial && (current === "" || current === lastDial)) phoneField.value = `${dial} `;
+    lastDial = dial;
   });
 
   // FR-7: capture UTM params on load, store for submit.
@@ -221,10 +309,10 @@ const serviceOptions = [
   if (utmCampaign) sessionStorage.setItem("utm_campaign", utmCampaign);
 
   detailsField.addEventListener("input", () => {
-    detailsCounter.textContent = `${detailsField.value.length} / 1000 characters`;
+    detailsCounter.textContent = `${detailsField.value.length} / 1000`;
   });
 
-  function showError(field, message) {
+  function showError(field: string, message: string) {
     const p = document.getElementById(`${field}-error`);
     if (!p) return;
     p.textContent = message;
@@ -240,29 +328,43 @@ const serviceOptions = [
     formErrorText.textContent = "";
   }
 
+  function showSendFailed() {
+    formErrorText.textContent = sendFailed;
+    formError.classList.remove("hidden");
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearErrors();
 
     const formData = new FormData(form);
-    formData.set("utm_source", sessionStorage.getItem("utm_source") || "");
-    formData.set("utm_campaign", sessionStorage.getItem("utm_campaign") || "");
-
-    const data = Object.fromEntries(formData.entries());
+    const data: Record<string, any> = Object.fromEntries(formData.entries());
     data.consent = formData.get("consent") === "on";
+    // API contract (BRD §21): utm is an object, location is nepalLocation.
+    data.utm = {
+      source: sessionStorage.getItem("utm_source") || "",
+      campaign: sessionStorage.getItem("utm_campaign") || "",
+    };
 
     if (isHoneypotFilled(data)) return;
 
     const { errors } = validateEnquiry(data);
-    if (Object.keys(errors).length > 0) {
+    const fields = Object.keys(errors);
+    if (fields.length > 0) {
       for (const [field, message] of Object.entries(errors)) {
-        showError(field, message);
+        showError(field, (lang === "ne" && errorsNe[field]) || (message as string));
       }
+      if (fields.includes("email") || fields.includes("preferredContact")) moreDetails.open = true;
+      document.getElementById(fields[0] === "service" ? "service-select" : fields[0])?.focus();
       return;
     }
 
-    const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+    const turnstileToken =
+      (document.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value || "";
 
+    const label = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = submitButton.dataset.sending ?? label;
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
@@ -273,15 +375,15 @@ const serviceOptions = [
       if (res.ok) {
         form.classList.add("hidden");
         successPanel.classList.remove("hidden");
+        successPanel.scrollIntoView({ block: "center" });
       } else {
-        formErrorText.textContent =
-          "Something went wrong sending your request. Please try WhatsApp instead.";
-        formError.classList.remove("hidden");
+        showSendFailed();
       }
     } catch {
-      formErrorText.textContent =
-        "Something went wrong sending your request. Please try WhatsApp instead.";
-      formError.classList.remove("hidden");
+      showSendFailed();
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = label;
     }
   });
 </script>
