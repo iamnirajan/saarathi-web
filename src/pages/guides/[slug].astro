@@ -1,0 +1,37 @@
+---
+import Legal from "../../layouts/Legal.astro";
+import { guides, type Guide } from "../../data/guides";
+import { waLink } from "../../config/site";
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: Guide };
+---
+
+<Legal title={`${guide.title} – Saarathi`} description={guide.intro} heading={guide.title}>
+  <p>{guide.intro}</p>
+
+  {!guide.verified && (
+    <p class="rounded-xl bg-bg-light p-3 text-sm">
+      Draft guide. Offices change their steps, so ask us to confirm the current process before you rely on it.
+    </p>
+  )}
+
+  <h2>Steps</h2>
+  <ol class="list-decimal pl-6">
+    {guide.steps.map((step) => <li class="my-1">{step}</li>)}
+  </ol>
+
+  <h2>What you usually need</h2>
+  <ul>
+    {guide.usuallyNeeded.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <p class="mt-8">
+    <a href={waLink(guide.service)} class="inline-block rounded-full bg-brand px-5 py-3 font-bold text-white no-underline">
+      Want us to do this for you? WhatsApp us
+    </a>
+  </p>
+</Legal>

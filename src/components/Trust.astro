@@ -15,11 +15,12 @@ const T = {
     founderLine: "Founder. You talk to me directly.",
     points: [
       ["shieldCheck", "Registered company", `Reg. No. ${site.registrationNo} · PAN ${site.pan}`, Boolean(site.registrationNo)],
-      ["shieldCheck", "Verified runners", "Police-verified, ID on file.", true],
+      ["shieldCheck", "ID-verified team", "Everyone who works for you has their ID on file.", true],
       ["camera", "Photo proof", "Every step, every receipt, sent to you.", true],
-      ["boxCheck", "Every item checked", "Legal items only, approved in writing.", true],
-      ["chat", "You talk to the founder", `No call centre. ${site.replyHours}.`, true],
-      ["card", "Clear price, no surprises", "You approve the cost in writing before we spend anything.", true],
+      ["boxCheck", "Within the law, always", "We do nothing illegal. Every item is checked against the destination country's rules and approved in writing, and we say no to anything that isn't allowed.", true],
+      ["chat", "One person, start to finish", `No call centre. ${site.replyHours}.`, true],
+      ["card", "Flat fee, no markup", "You approve our fee in writing and pay shops and offices directly.", true],
+      ["lock", "First job: pay after proof", "New customers pay our service fee only after we send the proof.", true],
     ],
   },
   ne: {
@@ -32,11 +33,12 @@ const T = {
     founderLine: "संस्थापक। तपाईं सिधै मसँग कुरा गर्नुहुन्छ।",
     points: [
       ["shieldCheck", "दर्ता भएको कम्पनी", `दर्ता नं. ${site.registrationNo} · PAN ${site.pan}`, Boolean(site.registrationNo)],
-      ["shieldCheck", "प्रमाणित कर्मचारी", "प्रहरीबाट प्रमाणित, परिचयपत्र हामीसँग सुरक्षित।", true],
+      ["shieldCheck", "परिचयपत्र प्रमाणित टोली", "तपाईंको काम गर्ने हरेकको परिचयपत्र हामीसँग सुरक्षित।", true],
       ["camera", "फोटो प्रमाण", "हरेक चरण, हरेक रसिद, तपाईंलाई पठाइन्छ।", true],
-      ["boxCheck", "हरेक सामान जाँचिन्छ", "कानुनी सामान मात्र, लिखित स्वीकृतिसहित।", true],
-      ["chat", "सिधै संस्थापकसँग कुरा", `कल सेन्टर छैन। ${site.replyHoursNe}।`, true],
-      ["card", "स्पष्ट मूल्य, कुनै आश्चर्य छैन", "हामीले खर्च गर्नुअघि तपाईं लिखित रूपमा मूल्य स्वीकृत गर्नुहुन्छ।", true],
+      ["boxCheck", "सधैं कानुनको दायराभित्र", "हामी कुनै पनि गैरकानुनी काम गर्दैनौं। हरेक सामान गन्तव्य देशको नियमअनुसार जाँचेर लिखित स्वीकृतिसहित पठाइन्छ, र अनुमति नभएको कुनै पनि सामानलाई हामी 'हुँदैन' भन्छौं।", true],
+      ["chat", "सुरुदेखि अन्त्यसम्म एउटै व्यक्ति", `कल सेन्टर छैन। ${site.replyHoursNe}।`, true],
+      ["card", "निश्चित शुल्क, मार्कअप छैन", "हाम्रो शुल्क तपाईं लिखित रूपमा स्वीकृत गर्नुहुन्छ, र पसल तथा कार्यालयलाई सिधै तिर्नुहुन्छ।", true],
+      ["lock", "पहिलो काम: प्रमाणपछि भुक्तानी", "नयाँ ग्राहकले प्रमाण पठाएपछि मात्र हाम्रो सेवा शुल्क तिर्छन्।", true],
     ],
   },
 }[lang];

@@ -15,6 +15,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
+    "libphonenumber-js": "^1.13.18",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

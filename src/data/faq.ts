@@ -1,9 +1,13 @@
-// Answers must stay in step with the policy pages (refund wording mirrors /refund-policy "Our guarantee" + "Refunds").
+// Answers must stay in step with the policy pages (payment wording mirrors /terms "Payment and refunds" and /refund-policy).
 export const faq = {
   en: [
     {
       q: "How do I pay from abroad?",
-      a: "You confirm the scope and price in writing before we start. During the pilot, payment is usually arranged through a family member in Nepal via eSewa, Khalti or bank transfer; once set up, we'll also take payment directly from abroad through a licensed payment partner.",
+      a: "There are two kinds of payment. For goods and official fees (a shop, a university, a courier) you choose: pay them directly, you or a family member in Nepal, by QR code, eSewa, Khalti or bank transfer; or send us the exact amount and we pay for you. If we pay, you get the genuine bill for every payment and we refund whatever is left over. Our flat service fee is paid to us the same way, and first-time customers pay it only after we send the proof. We only handle the amount in your approved quote. Direct payment from abroad through a licensed partner is coming.",
+    },
+    {
+      q: "How much does it cost?",
+      a: "Message us what you need and we'll send a written quote the same day: our flat service fee, plus anything you pay directly to the shop or office. We don't add a markup or take a commission on goods. Nothing starts until you approve the quote.",
     },
     {
       q: "How long does a job take?",
@@ -15,7 +19,7 @@ export const faq = {
     },
     {
       q: "What's your refund policy?",
-      a: "You pay our service charge plus what we spend for you. Cancel before we start: full refund. Cancel partway: 50% of the service charge plus anything spent. Our mistake: free redo or full refund.",
+      a: "If we get it wrong, we redo it free or refund that job. Cancel before we start and you get a full refund. Refunds for goods are between you and the shop. Details are in our Refund Policy.",
     },
     {
       q: "Which countries do you serve?",
@@ -30,7 +34,11 @@ export const faq = {
   ne: [
     {
       q: "विदेशबाट कसरी भुक्तानी गर्ने?",
-      a: "काम सुरु गर्नुअघि तपाईं लिखित रूपमा काम र मूल्य पक्का गर्नुहुन्छ। पाइलट अवधिमा भुक्तानी प्रायः नेपालमा रहेको परिवारको सदस्यमार्फत eSewa, Khalti वा बैंक ट्रान्सफरबाट हुन्छ। व्यवस्था मिलेपछि इजाजतप्राप्त भुक्तानी साझेदारमार्फत विदेशबाटै सिधै भुक्तानी लिन सक्नेछौं।",
+      a: "भुक्तानी दुई किसिमको हुन्छ। सामान र सरकारी शुल्क (पसल, विश्वविद्यालय, कुरियर) को लागि तपाईं रोज्नुहुन्छ: तपाईंले वा नेपालमा रहेको परिवारको सदस्यले QR कोड, eSewa, Khalti वा बैंक ट्रान्सफरबाट सिधै तिर्ने; वा हामीलाई ठ्याक्कै रकम पठाउने र हामी तिरिदिने। हामीले तिरेमा हरेक भुक्तानीको असली बिल दिन्छौं र बाँकी रहेको रकम फिर्ता गर्छौं। हाम्रो निश्चित सेवा शुल्क पनि त्यसरी नै तिर्ने हो, र पहिलो पटकका ग्राहकले प्रमाण पठाएपछि मात्र तिर्नुहुन्छ। तपाईंले स्वीकृत गरेको कोटमा लेखिएको रकम मात्र हामी सम्हाल्छौं। इजाजतप्राप्त साझेदारमार्फत विदेशबाटै सिधै भुक्तानी छिट्टै आउँदैछ।",
+    },
+    {
+      q: "कति पैसा लाग्छ?",
+      a: "के चाहिन्छ भनेर सन्देश पठाउनुहोस्, हामी त्यसै दिन लिखित कोट पठाउँछौं: हाम्रो निश्चित सेवा शुल्क, र पसल वा कार्यालयलाई तपाईंले सिधै तिर्ने रकम। सामानमा हामी मार्कअप वा कमिसन लिँदैनौं। तपाईंले कोट स्वीकृत नगरेसम्म काम सुरु हुँदैन।",
     },
     {
       q: "एउटा काम कति दिनमा हुन्छ?",
@@ -42,7 +50,7 @@ export const faq = {
     },
     {
       q: "पैसा फिर्ता गर्ने नियम के छ?",
-      a: "तपाईं हाम्रो सेवा शुल्क र हामीले तपाईंका लागि खर्च गरेको रकम मात्र तिर्नुहुन्छ। काम सुरु हुनुअघि रद्द गर्नुभयो भने पूरै पैसा फिर्ता। बीचमा रद्द गर्नुभयो भने सेवा शुल्कको ५०% र खर्च भइसकेको रकम मात्र लाग्छ। हाम्रो गल्ती भए निःशुल्क फेरि गरिदिन्छौं वा पूरै पैसा फिर्ता।",
+      a: "हाम्रो गल्ती भए निःशुल्क फेरि गरिदिन्छौं, नभए त्यो कामको पैसा फिर्ता। काम सुरु हुनुअघि रद्द गर्नुभयो भने पूरै पैसा फिर्ता। सामानको फिर्ता तपाईं र पसलबीचको कुरा हो। विवरण हाम्रो Refund Policy मा छ।",
     },
     {
       q: "कुन-कुन देशमा सेवा दिनुहुन्छ?",

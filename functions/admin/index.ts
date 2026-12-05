@@ -83,7 +83,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const todayPrefix = `${new Date().toISOString().slice(0, 10)}%`;
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
 
-  const [totalR, todayR, last7R, clicksR, byServiceR, byCountryR, leadsR] = await env.DB.batch([
+  const [totalR, todayR, last7R, clicksR, byServiceR, byCountryR, leadsR, scoreR] = await env.DB.batch([
     env.DB.prepare("SELECT COUNT(*) AS n FROM enquiries"),
     env.DB.prepare("SELECT COUNT(*) AS n FROM enquiries WHERE created_at LIKE ?").bind(todayPrefix),
     env.DB.prepare("SELECT COUNT(*) AS n FROM enquiries WHERE created_at > ?").bind(sevenDaysAgo),
@@ -92,8 +92,19 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     env.DB.prepare("SELECT country AS label, COUNT(*) AS n FROM enquiries GROUP BY country ORDER BY n DESC LIMIT 8"),
     env.DB.prepare(
       `SELECT id, name, country, whatsapp, email, service, nepal_location, details,
-              preferred_contact, status, utm_source, utm_campaign, created_at
+              preferred_contact, status, utm_source, utm_campaign, created_at,
+              fee_npr, worker_pay_npr, cost_npr, hours
        FROM enquiries ORDER BY created_at DESC LIMIT 500`,
+    ),
+    // Pilot scorecard: one row per service. A "paid job" is any enquiry with a fee entered.
+    env.DB.prepare(
+      `SELECT service,
+              COUNT(*) AS enquiries,
+              COUNT(fee_npr) AS jobs,
+              COALESCE(SUM(fee_npr), 0) AS fee,
+              COALESCE(SUM(fee_npr), 0) - COALESCE(SUM(worker_pay_npr), 0) - COALESCE(SUM(cost_npr), 0) AS profit,
+              COALESCE(SUM(hours), 0) AS hours
+       FROM enquiries GROUP BY service ORDER BY jobs DESC, enquiries DESC`,
     ),
   ]);
 
@@ -141,8 +152,46 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
           </form>
         </td>
         <td>${utm}</td>
+        <td>
+          <form method="POST" action="/admin/job" style="margin:0;display:flex;gap:4px;align-items:center">
+            <input type="hidden" name="id" value="${esc(r.id)}">
+            ${(
+              [
+                ["fee_npr", "fee"],
+                ["worker_pay_npr", "worker"],
+                ["cost_npr", "cost"],
+                ["hours", "hrs"],
+              ] as const
+            )
+              .map(
+                ([k, ph]) =>
+                  `<input name="${k}" type="number" min="0" step="any" placeholder="${ph}" value="${esc(r[k])}"
+                    style="width:62px;padding:4px 6px;border:1px solid #D6E0ED;border-radius:6px;font-size:13px">`,
+              )
+              .join("")}
+            <button type="submit" style="padding:4px 10px;border:none;border-radius:6px;background:#0B2E5C;color:#fff;font-size:12px;cursor:pointer">Save</button>
+          </form>
+        </td>
       </tr>`;
     })
+    .join("");
+
+  const score = scoreR.results as {
+    service: string;
+    enquiries: number;
+    jobs: number;
+    fee: number;
+    profit: number;
+    hours: number;
+  }[];
+  const scoreRows = score
+    .map(
+      (s) => `<tr>
+        <td>${esc(s.service)}</td><td>${s.enquiries}</td><td>${s.jobs}</td>
+        <td>${s.fee}</td><td style="font-weight:700;color:${s.profit < 0 ? "#b91c1c" : "#166534"}">${s.profit}</td>
+        <td>${s.hours > 0 ? Math.round(s.profit / s.hours) : "—"}</td>
+      </tr>`,
+    )
     .join("");
 
   const body = `
@@ -195,15 +244,27 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       ${breakdownList("By country", (byCountryR.results as { label: string; n: number }[]) || [])}
     </div>
 
+    <p style="margin:0 0 8px;font-size:14px">Pilot scorecard (NPR). Enter fee, worker pay, other cost and hours on a lead below; a lead with a fee counts as a paid job.</p>
+    <div style="overflow-x:auto;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:24px">
+    <table style="border-collapse:collapse;width:100%;background:#fff">
+      <thead><tr>
+        ${["Service", "Enquiries", "Paid jobs", "Fees", "Profit", "Profit / hour"]
+          .map((h) => `<th style="background:#0B2E5C;color:#fff;padding:10px 12px;text-align:left;font-size:13px">${h}</th>`)
+          .join("")}
+      </tr></thead>
+      <tbody>${scoreRows || `<tr><td colspan="6" style="padding:12px">No data yet.</td></tr>`}</tbody>
+    </table>
+    </div>
+
     <p style="margin:0 0 8px;font-size:14px">Leads (newest first, max 500):</p>
     <div style="overflow-x:auto;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
-    <table style="border-collapse:collapse;width:100%;background:#fff;min-width:1100px">
+    <table style="border-collapse:collapse;width:100%;background:#fff;min-width:1500px">
       <thead><tr>
-        ${["When", "ID", "Name", "Country", "WhatsApp", "Email", "Service", "Nepal location", "Details", "Prefers", "Status", "UTM"]
+        ${["When", "ID", "Name", "Country", "WhatsApp", "Email", "Service", "Nepal location", "Details", "Prefers", "Status", "UTM", "Job numbers"]
           .map((h) => `<th style="background:#0B2E5C;color:#fff;padding:10px 12px;text-align:left;font-size:13px;position:sticky;top:0">${h}</th>`)
           .join("")}
       </tr></thead>
-      <tbody>${rows || `<tr><td colspan="12" style="padding:12px">No enquiries yet.</td></tr>`}</tbody>
+      <tbody>${rows || `<tr><td colspan="13" style="padding:12px">No enquiries yet.</td></tr>`}</tbody>
     </table>
     </div>
     <style>

@@ -31,14 +31,16 @@ const navLinks = ["#services", "#how-it-works", "#trust", "#faq"].map((href, i) 
 }));
 ---
 
-<a
-  id="cargo-banner"
-  href="#combine-ship"
-  data-hide-after={site.cargoDay.hideAfter}
-  class="block bg-accent px-4 py-2 text-center text-xs font-bold text-brand sm:text-sm"
->
-  {T.banner} &rarr;
-</a>
+{site.cargoDay.cutoffDate && (
+  <a
+    id="cargo-banner"
+    href="#combine-ship"
+    data-hide-after={site.cargoDay.hideAfter}
+    class="block bg-accent px-4 py-2 text-center text-xs font-bold text-brand sm:text-sm"
+  >
+    {T.banner} &rarr;
+  </a>
+)}
 
 <header class="sticky top-0 z-50 bg-white shadow">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">

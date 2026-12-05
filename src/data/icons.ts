@@ -11,6 +11,6 @@ export const icons = {
   plane: `<path d="M22 12 3 5l2.5 6L3 17z" transform="rotate(45 12 12)"/><path d="M10.5 15.5 3 21l2-5 5-3"/>`,
   truck: `<rect x="2" y="7" width="12" height="9"/><path d="M14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>`,
   bag: `<path d="M6 8h12l1.2 12H4.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>`,
-} as const;
+  lock: `<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>`,} as const;
 
 export type IconKey = keyof typeof icons;

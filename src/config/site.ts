@@ -9,12 +9,12 @@ export const site = {
   // E.164 format, digits only (no +, spaces or dashes), used to build wa.me links.
   whatsappNumber: "9779860559045",
   email: "asksaarathi@gmail.com",
-  responseTime: "within 4 hours", // shown after a form submit; BRD open question #3
-  responseTimeNe: "४ घण्टाभित्र",
+  responseTime: "the same day", // shown after a form submit; BRD open question #3
+  responseTimeNe: "त्यसै दिन",
 
-  // Nepal is UTC+5:45. Shown so customers abroad know when to expect a reply.
-  replyHours: "We reply 8am–9pm Nepal time (NPT)",
-  replyHoursNe: "हामी नेपाल समय बिहान ८ देखि राति ९ बजेसम्म जवाफ दिन्छौं",
+  // Nepal is UTC+5:45. Founder works a day job, so promise the same day, not hours.
+  replyHours: "We reply the same day, by 9pm Nepal time (NPT)",
+  replyHoursNe: "हामी त्यसै दिन, नेपाल समय राति ९ बजेसम्म जवाफ दिन्छौं",
 
   social: {
     facebook: "",
@@ -26,10 +26,11 @@ export const site = {
   registrationNo: "",
   pan: "",
 
+  // Leave cutoffDate empty to hide the cargo banner and the badge until a cargo partner is confirmed.
   cargoDay: {
     country: "Japan",
-    cutoffDate: "20 December 2026",
-    shipDate: "28 December 2026",
+    cutoffDate: "", // e.g. "20 December 2026"
+    shipDate: "", // e.g. "28 December 2026"
     hideAfter: "2026-12-21", // ISO date; the top banner hides itself from this day
   },
 
