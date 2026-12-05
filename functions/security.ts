@@ -8,8 +8,12 @@ export async function sha256Hex(s: string): Promise<string> {
 /** Salted IP hash. Set the IP_SALT secret in production; without it the hash can be reversed by brute force. */
 export const hashIp = (ip: string, salt?: string) => sha256Hex(`${salt || "saarathi-dev-salt"}:${ip}`);
 
-/** True when the browser says the request came from this same site (Origin, else Referer). */
+/**
+ * True when the browser says the request came from this same site. Sec-Fetch-Site is set by the browser and
+ * cannot be forged by a web page; Origin/Referer are the fallback for older browsers.
+ */
 export function sameOrigin(request: Request): boolean {
+  if (request.headers.get("Sec-Fetch-Site") === "same-origin") return true;
   const host = new URL(request.url).host;
   const source = request.headers.get("Origin") || request.headers.get("Referer");
   if (!source) return false;
@@ -28,7 +32,8 @@ export function withHeaders(res: Response, extra: Record<string, string> = {}): 
   const base: Record<string, string> = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
+    // "no-referrer" would make browsers send "Origin: null" on form posts and break the admin origin check.
+    "Referrer-Policy": "same-origin",
     "Cache-Control": "no-store",
     ...extra,
   };
