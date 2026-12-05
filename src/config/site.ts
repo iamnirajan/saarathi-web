@@ -2,7 +2,7 @@
 // (see README "Before you launch").
 export const site = {
   name: "Saarathi",
-  tagline: "Your Trusted Hand in Nepal",
+  tagline: "Nepal is far. We're not.",
   campaignLine: "Don't ask a favour. Ask Saarathi.",
   campaignLineNepali: "साथीलाई होइन, सारथीलाई।",
 

@@ -177,7 +177,7 @@ export const services: Service[] = [
   {
     slug: "home-care",
     ne: {
-      headline: "तपाईंको घर टाढा छ। हामी छैनौं।",
+      headline: "तपाईंको घर, हाम्रो हेरचाहमा।",
       summary: "मासिक भ्रमण, बिल भुक्तानी, मर्मत र CCTV – फोटो अपडेटसहित।",
       bullets: [
         "मासिक भ्रमण योजना: घरको जाँच, फोटो र छोटो रिपोर्ट",
@@ -191,7 +191,7 @@ export const services: Service[] = [
     title: "Home Care",
     tag: "HOME CARE",
     icon: "home",
-    headline: "Your home is far. We're not.",
+    headline: "Your house, looked after like our own.",
     summary:
       "Monthly visits, bill payments, repairs and CCTV – with photo updates sent to you.",
     bullets: [
