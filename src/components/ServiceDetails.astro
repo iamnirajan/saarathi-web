@@ -1,0 +1,64 @@
+---
+import { services } from "../data/services";
+import { site } from "../config/site";
+---
+
+<section class="px-4 py-16">
+  <div class="mx-auto flex max-w-4xl flex-col gap-16">
+    {services.map((service) => (
+      <div id={service.anchor} class="scroll-mt-24 border-t border-brand/10 pt-10 first:border-0 first:pt-0">
+        <p class="text-xs font-bold tracking-wide text-accent-text">{service.tag}</p>
+        <h3 class="mt-1 font-heading text-2xl font-bold text-brand">{service.title}</h3>
+        <p class="mt-2 text-body/80">{service.summary}</p>
+
+        {service.slug === "combine-ship" && (
+          <p class="mt-4 inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-white">
+            Kathmandu &rarr; {site.cargoDay.country} &middot; book by {site.cargoDay.cutoffDate} &middot; ships {site.cargoDay.shipDate}
+          </p>
+        )}
+
+        <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-body/90">
+          {service.bullets.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+
+        {service.rules && (
+          <div class="mt-6">
+            <h4 class="font-heading font-bold text-brand">Mandatory rules</h4>
+            <ol class="mt-2 space-y-2 text-sm text-body/90">
+              {service.rules.map((rule, i) => (
+                <li class="flex gap-2">
+                  <span class="shrink-0 font-bold text-brand-light">{i + 1}.</span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {service.neverCarry && (
+          <div class="mt-6 rounded-2xl bg-red-50 p-4">
+            <h4 class="font-heading font-bold text-red-700">Never carry</h4>
+            <ul class="mt-2 space-y-1 text-sm text-red-700">
+              {service.neverCarry.map((item) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <a
+          href={`/?service=${service.slug}#enquire`}
+          data-service={service.slug}
+          class="mt-6 inline-block rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-light"
+        >
+          Enquire about {service.title}
+        </a>
+      </div>
+    ))}
+  </div>
+</section>

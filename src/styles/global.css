@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0B2E5C;
+  --color-brand-light: #1D5CA6;
+  --color-accent: #F4A300;
+  --color-accent-text: #B45F00;
+  --color-bg-light: #E8F0FA;
+  --color-body: #34465F;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-nepali: "Mukta", sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}

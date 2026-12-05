@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+
+---
+
+<Base title="Refund & Damage Policy – Saarathi" description="When Saarathi offers refunds and how damage or loss claims are handled.">
+  <main class="mx-auto max-w-3xl px-5 py-12 text-[#34465F] leading-relaxed [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-[#0B2E5C] [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#0B2E5C] [&_h2]:mt-8 [&_h2]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-1 [&_a]:text-[#B45F00] [&_a]:underline">
+    <div class="rounded-xl border-2 border-[#F4A300] bg-[#FFF6E0] p-4 text-sm" role="note">
+      <strong>Draft — pending legal review.</strong> This is placeholder text for the pilot phase and has not been reviewed by a lawyer.
+    </div>
+    <h1 class="mt-8">Refund &amp; Damage Policy</h1>
+    <p class="text-sm">Final wording is pending the founder's decision (BRD open question #4).</p>
+
+    <h2>Refunds</h2>
+    <ul>
+      <li>If we cannot complete a job as agreed, you can get a refund for the unused or uncompleted portion.</li>
+      <li>Once a job is fully completed and proof has been delivered, it is not refundable.</li>
+    </ul>
+
+    <h2>Damage and loss</h2>
+    <p>For Pickup &amp; Drop and Combine &amp; Ship, damage or loss claims are handled case by case together with the partner courier. Saarathi is a coordinator, not an insurer. Combine &amp; Ship liability caps are in our <a href="/terms">Terms of Service</a>. Pack &amp; Carry is covered by its own terms there.</p>
+
+    <h2>How to ask for a refund</h2>
+    <p>Message us on WhatsApp or email <a href={`mailto:${site.email}`}>{site.email}</a> with your enquiry or job ID and a short description of the problem.</p>
+
+    <h2>Response time</h2>
+    <p>We aim to answer refund and claim requests within a few business days. (Enquiries are normally answered {site.responseTime}.)</p>
+  </main>
+</Base>

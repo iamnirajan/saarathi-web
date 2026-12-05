@@ -1,0 +1,52 @@
+---
+import { icons } from "../data/icons";
+
+const steps = [
+  {
+    icon: "chat",
+    label: "STEP 1",
+    title: "Message us on WhatsApp",
+    text: "Tell us what you need done in Nepal.",
+  },
+  {
+    icon: "camera",
+    label: "STEP 2",
+    title: "We get it done",
+    text: "Photo proof at every step, along the way.",
+  },
+  {
+    icon: "card",
+    label: "STEP 3",
+    title: "Pay safely from abroad",
+    text: "A clear price, agreed before we start.",
+  },
+] as const;
+---
+
+<section id="how-it-works" class="bg-brand px-4 py-16 text-white">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-center text-3xl font-extrabold">How it works</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {steps.map((step) => (
+        <div class="rounded-2xl bg-white p-6 text-center text-brand">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={icons[step.icon]}
+            />
+          </div>
+          <p class="mt-4 text-xs font-bold tracking-wide text-accent-text">{step.label}</p>
+          <p class="mt-1 font-heading text-lg font-bold">{step.title}</p>
+          <p class="mt-2 text-sm text-body/80">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

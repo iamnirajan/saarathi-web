@@ -1,0 +1,284 @@
+---
+import { site, waLink } from "../config/site";
+
+const serviceOptions = [
+  { value: "errands", label: "Errands" },
+  { value: "pickup-drop", label: "Pickup & Drop" },
+  { value: "pack-carry", label: "Pack & Carry" },
+  { value: "combine-ship", label: "Combine & Ship" },
+  { value: "shop-ship", label: "Shop & Ship" },
+  { value: "home-care", label: "Home Care" },
+  { value: "other", label: "Other" },
+];
+---
+
+<section id="enquire" class="scroll-mt-24 bg-white px-4 py-16">
+  <div class="mx-auto max-w-2xl">
+    <h2 class="text-center text-3xl font-extrabold text-brand">Get a free quote</h2>
+    <p class="mt-2 text-center text-body/80">
+      Tell us what you need. {site.replyHours}.
+    </p>
+
+    <form id="enquiry-form" class="relative mt-8 space-y-5" novalidate>
+      <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div>
+        <label for="name" class="block text-sm font-semibold text-brand">Full name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          aria-describedby="name-error"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        />
+        <p id="name-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="country" class="block text-sm font-semibold text-brand">Country you live in</label>
+        <select
+          id="country"
+          name="country"
+          required
+          aria-describedby="country-error"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        >
+          <option value="">Select a country</option>
+          {site.countries.map((c) => (
+            <option value={c}>{c}</option>
+          ))}
+        </select>
+        <p id="country-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="whatsapp" class="block text-sm font-semibold text-brand">WhatsApp number</label>
+        <input
+          id="whatsapp"
+          name="whatsapp"
+          type="tel"
+          required
+          placeholder="+977 98XXXXXXXX"
+          aria-describedby="whatsapp-error"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        />
+        <p id="whatsapp-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-semibold text-brand">Email <span class="font-normal text-body/60">(optional)</span></label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          aria-describedby="email-error"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        />
+        <p id="email-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="service-select" class="block text-sm font-semibold text-brand">Service</label>
+        <select
+          id="service-select"
+          name="service"
+          required
+          aria-describedby="service-error"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        >
+          <option value="">Select a service</option>
+          {serviceOptions.map((s) => (
+            <option value={s.value}>{s.label}</option>
+          ))}
+        </select>
+        <p id="service-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="location" class="block text-sm font-semibold text-brand">Location in Nepal <span class="font-normal text-body/60">(optional)</span></label>
+        <input
+          id="location"
+          name="location"
+          type="text"
+          placeholder="e.g. Lalitpur"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="details" class="block text-sm font-semibold text-brand">Details of request</label>
+        <textarea
+          id="details"
+          name="details"
+          required
+          rows="4"
+          minlength="20"
+          maxlength="1000"
+          aria-describedby="details-error details-counter"
+          class="mt-1 w-full rounded-xl border border-brand/20 px-4 py-2.5 focus:border-brand-light focus:outline-none"
+        ></textarea>
+        <p id="details-counter" class="mt-1 text-xs text-body/60">0 / 1000 characters</p>
+        <p id="details-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <fieldset>
+        <legend class="block text-sm font-semibold text-brand">Preferred contact</legend>
+        <div class="mt-1 flex gap-6">
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="preferredContact" value="whatsapp" checked class="accent-brand" />
+            WhatsApp
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input type="radio" name="preferredContact" value="email" class="accent-brand" />
+            Email
+          </label>
+        </div>
+        <p id="preferredContact-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </fieldset>
+
+      <div>
+        <label class="flex items-start gap-2 text-sm">
+          <input type="checkbox" name="consent" required class="mt-0.5 accent-brand" aria-describedby="consent-error" />
+          <span>
+            I agree to be contacted about this request. See our
+            <a href="/privacy" class="underline">privacy policy</a>.
+          </span>
+        </label>
+        <p id="consent-error" class="mt-1 hidden text-sm text-red-600"></p>
+      </div>
+
+      <input type="hidden" name="utm_source" value="" />
+      <input type="hidden" name="utm_campaign" value="" />
+
+      <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>
+
+      <div id="form-error" class="hidden rounded-xl bg-red-50 p-4 text-sm text-red-700">
+        <p id="form-error-text"></p>
+        <a href={waLink()} class="mt-2 inline-block font-bold underline">Chat on WhatsApp instead</a>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+      >
+        Send request
+      </button>
+    </form>
+
+    <div id="enquiry-success" class="hidden rounded-2xl bg-bg-light p-8 text-center">
+      <p class="font-heading text-lg font-bold text-brand">Thanks! We'll message you on WhatsApp {site.responseTime}.</p>
+      <a
+        href={waLink()}
+        class="mt-4 inline-block rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+      >
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  import { validateEnquiry, isHoneypotFilled } from "../lib/validate.js";
+
+  const form = document.getElementById("enquiry-form");
+  const successPanel = document.getElementById("enquiry-success");
+  const formError = document.getElementById("form-error");
+  const formErrorText = document.getElementById("form-error-text");
+  const serviceSelect = document.getElementById("service-select");
+  const detailsField = document.getElementById("details");
+  const detailsCounter = document.getElementById("details-counter");
+  const validServiceValues = Array.from(serviceSelect.options).map((o) => o.value);
+
+  // FR-1: preselect service from ?service= on load
+  const params = new URLSearchParams(location.search);
+  const requestedService = params.get("service");
+  if (requestedService && validServiceValues.includes(requestedService)) {
+    serviceSelect.value = requestedService;
+  }
+
+  // Progressive enhancement: in-page "Enquire" links set the service and smooth-scroll.
+  document.querySelectorAll("[data-service]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const url = new URL(link.href, location.href);
+      if (url.pathname !== location.pathname) return;
+      event.preventDefault();
+      serviceSelect.value = link.dataset.service;
+      document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // FR-7: capture UTM params on load, store for submit.
+  const utmSource = params.get("utm_source");
+  const utmCampaign = params.get("utm_campaign");
+  if (utmSource) sessionStorage.setItem("utm_source", utmSource);
+  if (utmCampaign) sessionStorage.setItem("utm_campaign", utmCampaign);
+
+  detailsField.addEventListener("input", () => {
+    detailsCounter.textContent = `${detailsField.value.length} / 1000 characters`;
+  });
+
+  function showError(field, message) {
+    const p = document.getElementById(`${field}-error`);
+    if (!p) return;
+    p.textContent = message;
+    p.classList.toggle("hidden", !message);
+  }
+
+  function clearErrors() {
+    form.querySelectorAll("p[id$='-error']").forEach((p) => {
+      p.textContent = "";
+      p.classList.add("hidden");
+    });
+    formError.classList.add("hidden");
+    formErrorText.textContent = "";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(form);
+    formData.set("utm_source", sessionStorage.getItem("utm_source") || "");
+    formData.set("utm_campaign", sessionStorage.getItem("utm_campaign") || "");
+
+    const data = Object.fromEntries(formData.entries());
+    data.consent = formData.get("consent") === "on";
+
+    if (isHoneypotFilled(data)) return;
+
+    const { errors } = validateEnquiry(data);
+    if (Object.keys(errors).length > 0) {
+      for (const [field, message] of Object.entries(errors)) {
+        showError(field, message);
+      }
+      return;
+    }
+
+    const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, turnstileToken }),
+      });
+
+      if (res.ok) {
+        form.classList.add("hidden");
+        successPanel.classList.remove("hidden");
+      } else {
+        formErrorText.textContent =
+          "Something went wrong sending your request. Please try WhatsApp instead.";
+        formError.classList.remove("hidden");
+      }
+    } catch {
+      formErrorText.textContent =
+        "Something went wrong sending your request. Please try WhatsApp instead.";
+      formError.classList.remove("hidden");
+    }
+  });
+</script>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: "light" | "dark";
+  size?: number;
+}
+const { variant = "light", size = 40 } = Astro.props;
+
+const square = variant === "dark" ? "#ffffff" : "#0B2E5C";
+const peak = variant === "dark" ? "#DCE7F5" : "#1B4A8C";
+const stroke = variant === "dark" ? "#0B2E5C" : "#ffffff";
+const dot = variant === "dark" ? "#ffffff" : "#0B2E5C";
+---
+
+<svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Saarathi logo" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="15" fill={square} />
+  <polygon points="10,52 26,30 34,40 44,26 54,52" fill={peak} />
+  <path d="M45 19 C40 12 20 12 20 24 C20 34 44 30 44 41 C44 52 24 52 19 45" fill="none" stroke={stroke} stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="46" cy="18" r="6.8" fill="#F4A300" />
+  <circle cx="46" cy="18" r="2.4" fill={dot} />
+</svg>

@@ -1,0 +1,9 @@
+name = "saarathi-web"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+# Run `wrangler d1 create saarathi` once and paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "saarathi"
+database_id = "REPLACE_WITH_REAL_ID_AFTER_WRANGLER_D1_CREATE"

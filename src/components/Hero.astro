@@ -1,0 +1,63 @@
+---
+import { waLink } from "../config/site";
+---
+
+<section class="relative overflow-hidden bg-gradient-to-b from-brand to-brand-light px-4 pb-20 pt-14 text-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 md:flex-row">
+    <div class="w-full max-w-md md:w-1/2">
+      <div class="mb-2 flex justify-start">
+        <p class="max-w-[75%] rounded-2xl rounded-br-sm bg-[#2B7BE0] px-4 py-2 text-sm text-white shadow">
+          Dai, can you collect my transcript from TU this week?
+        </p>
+      </div>
+      <div class="flex justify-end">
+        <p class="max-w-[75%] rounded-2xl rounded-bl-sm bg-white px-4 py-2 text-sm text-brand shadow">
+          Sorry, super busy this week... let's ask Saarathi.
+        </p>
+      </div>
+
+      <h1 class="mt-8 font-heading leading-tight">
+        <span class="block text-lg font-semibold text-[#9DB3CF]">Don't ask a favour.</span>
+        <span class="block text-4xl font-extrabold text-accent sm:text-5xl">Ask Saarathi.</span>
+      </h1>
+      <p class="mt-2 font-nepali text-lg text-white/90">साथीलाई होइन, सारथीलाई।</p>
+
+      <p class="mt-6 text-sm font-semibold tracking-wide text-white/80">
+        Documents &bull; Parcels &bull; Home care &bull; Pickup &amp; Drop
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={waLink()}
+          class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-white hover:brightness-95"
+        >
+          Chat on WhatsApp
+        </a>
+        <a
+          href="#enquire"
+          class="rounded-full border-2 border-white px-6 py-3 text-sm font-bold text-white hover:bg-white/10"
+        >
+          Get a free quote
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full md:w-1/2" aria-hidden="true">
+      <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true">
+        <polygon points="0,180 120,60 220,180" fill="#ffffff" opacity="0.12" />
+        <polygon points="140,190 260,80 400,190" fill="#ffffff" opacity="0.1" />
+        <rect x="0" y="195" width="400" height="10" fill="#1D5CA6" opacity="0.6" />
+        <rect x="0" y="205" width="400" height="55" fill="#0B2E5C" />
+        <line x1="0" y1="200" x2="400" y2="200" stroke="#F4A300" stroke-width="3" stroke-dasharray="14 10" />
+
+        <g transform="translate(250 150)">
+          <circle cx="0" cy="40" r="16" fill="none" stroke="#F4A300" stroke-width="5" />
+          <circle cx="70" cy="40" r="16" fill="none" stroke="#F4A300" stroke-width="5" />
+          <path d="M0 40 L30 40 L45 10 L70 40" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="45" cy="-10" r="12" fill="#ffffff" />
+          <rect x="30" y="0" width="30" height="22" rx="8" fill="#2B7BE0" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>

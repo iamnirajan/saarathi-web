@@ -1,0 +1,60 @@
+---
+import { icons } from "../data/icons";
+import { site } from "../config/site";
+
+const points = [
+  {
+    icon: "shieldCheck",
+    title: "Registered company",
+    text: `Reg. No. ${site.registrationNo} · PAN ${site.pan}`,
+    show: Boolean(site.registrationNo),
+  },
+  {
+    icon: "shieldCheck",
+    title: "Verified runners",
+    text: "Police-verified, ID on file.",
+    show: true,
+  },
+  {
+    icon: "camera",
+    title: "Photo proof",
+    text: "Every step, every receipt, sent to you.",
+    show: true,
+  },
+  {
+    icon: "boxCheck",
+    title: "Every item checked",
+    text: "Legal items only, approved in writing.",
+    show: true,
+  },
+] as const;
+---
+
+<section id="trust" class="bg-white px-4 py-16">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-center text-3xl font-extrabold text-brand">Why trust us</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {points.filter((p) => p.show).map((point) => (
+        <div class="flex gap-4 rounded-2xl bg-bg-light p-5">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="#F4A300"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={icons[point.icon]}
+            />
+          </div>
+          <div>
+            <p class="font-heading font-bold text-brand">{point.title}</p>
+            <p class="mt-1 text-sm text-body/80">{point.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

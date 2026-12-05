@@ -1,0 +1,64 @@
+---
+import Logo from "./Logo.astro";
+import { waLink } from "../config/site";
+
+const navLinks = [
+  { href: "#services", label: "Services" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#trust", label: "Why trust us" },
+  { href: "#faq", label: "FAQ" },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white shadow">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="flex items-center gap-2 font-heading text-lg font-bold text-brand">
+      <Logo variant="light" size={36} />
+      Saarathi
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {navLinks.map((link) => (
+        <a href={link.href} class="text-sm font-semibold text-brand hover:text-brand-light">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={waLink()}
+      class="hidden shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:brightness-95 md:inline-block"
+    >
+      Chat on WhatsApp
+    </a>
+
+    <details class="relative md:hidden">
+      <summary
+        class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-brand/20"
+        aria-label="Open menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" class="text-brand">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </summary>
+      <nav
+        class="absolute right-0 top-12 flex w-56 flex-col gap-3 rounded-2xl border border-brand/10 bg-white px-4 py-4 shadow-lg"
+        aria-label="Mobile"
+      >
+        {navLinks.map((link) => (
+          <a href={link.href} class="text-sm font-semibold text-brand">
+            {link.label}
+          </a>
+        ))}
+        <a
+          href={waLink()}
+          class="rounded-full bg-accent px-5 py-2 text-center text-sm font-bold text-white"
+        >
+          Chat on WhatsApp
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>

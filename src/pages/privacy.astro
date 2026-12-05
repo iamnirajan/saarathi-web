@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+
+---
+
+<Base title="Privacy Policy – Saarathi" description="How Saarathi collects, uses, keeps and shares the information you send us through this website.">
+  <main class="mx-auto max-w-3xl px-5 py-12 text-[#34465F] leading-relaxed [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-[#0B2E5C] [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#0B2E5C] [&_h2]:mt-8 [&_h2]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-1 [&_a]:text-[#B45F00] [&_a]:underline">
+    <div class="rounded-xl border-2 border-[#F4A300] bg-[#FFF6E0] p-4 text-sm" role="note">
+      <strong>Draft — pending legal review.</strong> This is placeholder text for the pilot phase and has not been reviewed by a lawyer.
+    </div>
+    <h1 class="mt-8">Privacy Policy</h1>
+    <p>Last updated: December 2026. This policy explains what we do with the information you send us through the Saarathi website.</p>
+
+    <h2>What we collect</h2>
+    <p>When you submit the enquiry form we collect:</p>
+    <ul>
+      <li>Your name, country and WhatsApp number</li>
+      <li>Your email address (optional)</li>
+      <li>The service you are asking about</li>
+      <li>A location in Nepal (optional)</li>
+      <li>The details of your request</li>
+      <li>Your consent to be contacted</li>
+      <li>Campaign (UTM) parameters from the link you used to reach us, so we know which channel worked</li>
+    </ul>
+    <p>The website form does <strong>not</strong> collect ID or passport copies. If a job needs documents, we will ask for them separately over WhatsApp or email.</p>
+
+    <h2>Why we collect it</h2>
+    <p>Only to respond to your enquiry and to carry out the job if you go ahead. We do not sell your information.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Current pilot practice (placeholder, pending legal review):</p>
+    <ul>
+      <li>Enquiry records are kept for 12 months.</li>
+      <li>Documents you send for a job, such as transcripts or ID copies, are deleted 30 days after the job closes.</li>
+    </ul>
+
+    <h2>Who we share it with</h2>
+    <p>Nobody outside Saarathi, except the partners needed to complete a specific job, for example the partner lawyer, courier or technician for that job. They receive only what they need for that job.</p>
+
+    <h2>Spam protection</h2>
+    <p>We use Cloudflare Turnstile on the form to block spam. Turnstile may process some technical data from your browser (such as IP address and device signals) for this purpose.</p>
+
+    <h2>Your rights and contact</h2>
+    <p>You can ask us what we hold about you, ask for corrections, or ask us to <strong>delete your data at any time</strong>. Email <a href={`mailto:${site.email}`}>{site.email}</a> or message us on WhatsApp.</p>
+  </main>
+</Base>
