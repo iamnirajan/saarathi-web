@@ -1,5 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 import { validateEnquiry, isHoneypotFilled } from "../../src/lib/validate.js";
+import { hashIp, isLocalhost, withHeaders } from "../security";
 
 interface Env {
   DB: D1Database;
@@ -7,15 +8,11 @@ interface Env {
   RESEND_API_KEY?: string;
   NOTIFY_EMAIL?: string;
   FROM_EMAIL?: string;
+  IP_SALT?: string;
 }
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
-
-async function sha256Hex(s: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+  withHeaders(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -44,6 +41,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     const { request, env } = context;
 
+    // Browsers always say where a request came from; if it names another site, refuse it.
+    const origin = request.headers.get("Origin");
+    if (origin && new URL(origin).host !== new URL(request.url).host) {
+      return json({ ok: false, errors: { _: "Forbidden" } }, 403);
+    }
+
     // Only JSON, and small: a real enquiry is well under 4 KB.
     if (!(request.headers.get("Content-Type") || "").includes("application/json")) {
       return json({ ok: false, errors: { _: "Invalid request body" } }, 415);
@@ -70,7 +73,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     // Rate limit: 5 enquiries / 10 min per hashed IP.
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const ipHash = await sha256Hex(ip);
+    const ipHash = await hashIp(ip, env.IP_SALT);
     const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM enquiries WHERE ip_hash = ? AND created_at > ?",
@@ -101,8 +104,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           400,
         );
       }
-    } else {
-      console.warn("TURNSTILE_SECRET not set: Turnstile verification NOT enforced");
+    } else if (!isLocalhost(request)) {
+      // Fail closed: without the secret anyone could post through bots, so refuse rather than skip the check.
+      console.error("TURNSTILE_SECRET not set: refusing enquiry");
+      return json({ ok: false, error: "Something went wrong. Please message us on WhatsApp instead.", whatsapp: true }, 503);
     }
 
     // The email's domain must be able to receive mail (fails open if the DNS lookup itself is down).
@@ -110,8 +115,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return json({ ok: false, errors: { email: "That email address doesn't look real. Please check it." } }, 400);
     }
 
-    // One person, one request: the same phone or email can't send more than 3 enquiries a day, and an
-    // identical service request within 24h is treated as a repeat and not stored again.
+    // Repeats are kept (they may be leads) but flagged: the same phone or email asking for the same
+    // service within 24h is linked to the first enquiry so you can see it is one customer.
     const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const { results: prior } = await env.DB.prepare(
       `SELECT id, service FROM enquiries
@@ -119,11 +124,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     )
       .bind(dayAgo, clean.whatsapp, clean.whatsapp, clean.email, clean.email)
       .all<{ id: string; service: string }>();
-    const repeat = prior.find((p) => p.service === clean.service);
-    if (repeat) return json({ ok: true, id: repeat.id, duplicate: true });
-    if (prior.length >= 3) {
-      return json({ ok: false, error: "We already have your requests. We'll reply on WhatsApp soon." }, 429);
-    }
+    const duplicateOf = prior.find((p) => p.service === clean.service)?.id ?? null;
 
     const now = new Date();
     const createdAt = now.toISOString();
@@ -139,8 +140,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const insert = (id: string) =>
       env.DB.prepare(
         `INSERT INTO enquiries (id, name, country, whatsapp, email, service, nepal_location, details,
-          preferred_contact, consent, utm_source, utm_campaign, status, created_at, ip_hash)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`,
+          preferred_contact, consent, utm_source, utm_campaign, status, created_at, ip_hash, duplicate_of)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?)`,
       )
         .bind(
           id,
@@ -157,6 +158,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           clean.utm.campaign || null,
           createdAt,
           ipHash,
+          duplicateOf,
         )
         .run();
 
@@ -197,7 +199,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           body: JSON.stringify({
             from: env.FROM_EMAIL || "Saarathi <onboarding@resend.dev>",
             to: [env.NOTIFY_EMAIL],
-            subject: "New enquiry " + id,
+            subject: (duplicateOf ? `Repeat of ${duplicateOf}: ` : "New enquiry ") + id,
             html,
           }),
         });

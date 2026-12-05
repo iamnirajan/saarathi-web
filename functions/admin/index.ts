@@ -23,12 +23,13 @@ const page = (body: string) => `<!doctype html>
 <body>${body}</body>
 </html>`;
 
-function loginForm(showError: boolean) {
+function loginForm(error: string, notice: string) {
   return page(`
     <div style="max-width:380px;margin:80px auto;background:#fff;border-radius:16px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
       <h1>Saarathi admin</h1>
       <p style="margin:0 0 20px">Sign in to see enquiries and metrics.</p>
-      ${showError ? `<p style="color:#b91c1c;margin:0 0 16px">Incorrect email or password.</p>` : ""}
+      ${notice ? `<p style="color:#166534;margin:0 0 16px">${esc(notice)}</p>` : ""}
+      ${error ? `<p style="color:#b91c1c;margin:0 0 16px">${esc(error)}</p>` : ""}
       <form method="POST" action="/admin/login" style="display:flex;flex-direction:column;gap:12px">
         <label style="display:flex;flex-direction:column;gap:4px;font-size:14px">
           Email
@@ -73,11 +74,18 @@ function breakdownList(title: string, rows: { label: string; n: number }[]) {
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, request, data } = context;
-  const authed = (data as { authed?: boolean }).authed;
+  const { authed, nonce } = data as { authed?: boolean; nonce?: string };
 
   if (!authed) {
-    const showError = new URL(request.url).searchParams.get("error") === "1";
-    return new Response(loginForm(showError), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    const q = new URL(request.url).searchParams;
+    const error =
+      q.get("error") === "2"
+        ? "Too many failed attempts. Please wait 15 minutes and try again."
+        : q.get("error")
+          ? "Incorrect email or password."
+          : "";
+    const notice = q.get("pwchanged") === "1" ? "Password updated. Please log in again." : "";
+    return new Response(loginForm(error, notice), { headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
 
   const todayPrefix = `${new Date().toISOString().slice(0, 10)}%`;
@@ -92,7 +100,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     env.DB.prepare("SELECT country AS label, COUNT(*) AS n FROM enquiries GROUP BY country ORDER BY n DESC LIMIT 8"),
     env.DB.prepare(
       `SELECT id, name, country, whatsapp, email, service, nepal_location, details,
-              preferred_contact, status, utm_source, utm_campaign, created_at,
+              preferred_contact, status, utm_source, utm_campaign, created_at, duplicate_of,
               fee_npr, worker_pay_npr, cost_npr, hours
        FROM enquiries ORDER BY created_at DESC LIMIT 500`,
     ),
@@ -119,7 +127,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const pwError = params.get("pwerror");
   const pwErrorMessage: Record<string, string> = {
     wrong: "Current password is incorrect.",
-    short: "New password must be at least 8 characters.",
+    short: "New password must be at least 12 characters.",
     mismatch: "New password and confirmation don't match.",
     nouser: "Admin account not set up.",
   };
@@ -131,7 +139,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       const utm = [r.utm_source, r.utm_campaign].filter(Boolean).map(esc).join(" / ") || "—";
       return `<tr>
         <td>${esc(r.created_at)}</td>
-        <td>${esc(r.id)}</td>
+        <td>${esc(r.id)}${r.duplicate_of ? `<br><span style="font-size:11px;color:#B45F00">repeat of ${esc(r.duplicate_of)}</span>` : ""}</td>
         <td>${esc(r.name)}</td>
         <td>${esc(r.country)}</td>
         <td>${waDigits ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a>` : esc(r.whatsapp)}</td>
@@ -143,7 +151,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         <td>
           <form method="POST" action="/admin/status" style="margin:0">
             <input type="hidden" name="id" value="${esc(r.id)}">
-            <select name="status" onchange="this.form.submit()"
+            <select name="status" data-auto
               style="padding:4px 6px;border:1px solid #D6E0ED;border-radius:6px;font-size:13px">
               ${STATUSES.map(
                 (s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`,
@@ -210,12 +218,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             </label>
             <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">
               New password
-              <input type="password" name="new_password" required minlength="8" autocomplete="new-password"
+              <input type="password" name="new_password" required minlength="12" autocomplete="new-password"
                 style="padding:8px 10px;border:1px solid #D6E0ED;border-radius:8px;font-size:14px">
             </label>
             <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">
               Confirm new password
-              <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"
+              <input type="password" name="confirm_password" required minlength="12" autocomplete="new-password"
                 style="padding:8px 10px;border:1px solid #D6E0ED;border-radius:8px;font-size:14px">
             </label>
             <button type="submit"
@@ -224,7 +232,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             </button>
           </form>
         </details>
-        <a href="/admin/logout">Log out</a>
+        <a href="/admin/export">Download all leads (CSV)</a>
+        <form method="POST" action="/admin/logout" style="margin:0">
+          <button type="submit" style="background:none;border:none;padding:0;color:#B45F00;font:inherit;text-decoration:underline;cursor:pointer">Log out</button>
+        </form>
       </div>
     </div>
 
@@ -256,7 +267,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     </table>
     </div>
 
-    <p style="margin:0 0 8px;font-size:14px">Leads (newest first, max 500):</p>
+    <p style="margin:0 0 8px;font-size:14px">Leads (newest first; this page shows the latest 500, the CSV download has every lead):</p>
     <div style="overflow-x:auto;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
     <table style="border-collapse:collapse;width:100%;background:#fff;min-width:1500px">
       <thead><tr>
@@ -267,6 +278,13 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       <tbody>${rows || `<tr><td colspan="13" style="padding:12px">No enquiries yet.</td></tr>`}</tbody>
     </table>
     </div>
+    <script nonce="${nonce}">
+      // Status dropdowns save as soon as they change (inline onchange is blocked by the page's CSP).
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t instanceof HTMLSelectElement && t.hasAttribute("data-auto")) t.form.submit();
+      });
+    </script>
     <style>
       td{padding:10px 12px;font-size:13px;border-bottom:1px solid #E3EAF3;vertical-align:top}
       tr:hover{background:#F6F9FD}

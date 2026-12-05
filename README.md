@@ -69,3 +69,17 @@ All free at pilot scale (the BRD target is about 30 jobs in 8 weeks):
 | Web Analytics | Free |
 
 At this volume none of these limits come close to being reached, so there is no reason to move to a paid plan.
+
+## Security setup (do once, in this order)
+
+**Secrets** (Pages project, Settings, Environment variables, as secrets): `TURNSTILE_SECRET`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`, `ADMIN_EMAIL`, `PASSWORD_PEPPER`, `SESSION_SECRET`, `IP_SALT`. Use long random values for the last three (`openssl rand -hex 32`). The form refuses submissions if `TURNSTILE_SECRET` is missing. Apply migrations `0003` to `0005` with `--remote` before deploying.
+
+**Admin password:** the first login after deploying upgrades the stored hash automatically. Logging out or changing the password signs out every device. After 5 wrong logins from one address (30 across all addresses) login is blocked for 15 minutes.
+
+**Cloudflare Access on `/admin` (strongest protection, free):** Zero Trust, Access, Applications, Add, Self-hosted. Domain = your site, path = `admin*`. Policy: Allow, emails = only yours, login method One-time PIN. Strangers then cannot reach the login page at all.
+
+**Cloudflare dashboard:** Security, Settings: turn on Bot Fight Mode. Security, WAF: enable the managed rules. Security, WAF, Rate limiting: one rule for `/api/enquiry` (10 requests per minute per IP) and one for `/admin/login` (5 per minute per IP), action Block. DNS: enable DNSSEC once you have your own domain.
+
+**Accounts (the most likely way to get hacked):** turn on two-factor login with an authenticator app for Cloudflare, GitHub, Resend, the domain registrar and the Google account used for `asksaarathi@gmail.com` and `NOTIFY_EMAIL`. Lock the domain at the registrar. Add SPF, DKIM and DMARC for the sending domain (Resend shows the records).
+
+**Your data is never auto-deleted.** Backups: `/admin` has "Download all leads (CSV)". D1 also keeps 30 days of point-in-time restore (`npx wrangler d1 time-travel info saarathi`), and `npx wrangler d1 export saarathi --remote --output backup.sql` makes a full copy. Repeat enquiries are kept and shown as "repeat of ENQ-...".

@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
-import { timingSafeEqual } from "./_middleware";
-import { hashPassword } from "./password";
+import { COOKIE_NAME } from "./_middleware";
+import { hashPassword, verifyPassword } from "./password";
 
 interface Env {
   DB: D1Database;
@@ -29,15 +29,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }>();
   if (!row) return fail("nouser");
 
-  const currentOk = timingSafeEqual(await hashPassword(current, env.PASSWORD_PEPPER), row.password_hash);
-  if (!currentOk) return fail("wrong");
-  if (next.length < 8) return fail("short");
+  if (!(await verifyPassword(current, row.password_hash, env.PASSWORD_PEPPER)).ok) return fail("wrong");
+  if (next.length < 12) return fail("short");
   if (next !== confirm) return fail("mismatch");
 
-  const newHash = await hashPassword(next, env.PASSWORD_PEPPER);
-  await env.DB.prepare("UPDATE admin_auth SET password_hash = ?, updated_at = ? WHERE id = 1")
-    .bind(newHash, new Date().toISOString())
+  // Changing the password also bumps session_epoch, so every old session (including a stolen one) stops working.
+  await env.DB.prepare(
+    "UPDATE admin_auth SET password_hash = ?, updated_at = ?, session_epoch = session_epoch + 1 WHERE id = 1",
+  )
+    .bind(await hashPassword(next, env.PASSWORD_PEPPER), new Date().toISOString())
     .run();
 
-  return Response.redirect(new URL("/admin?pwchanged=1", request.url).toString(), 302);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: "/admin?pwchanged=1",
+      "Set-Cookie": `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=0`,
+    },
+  });
 };
