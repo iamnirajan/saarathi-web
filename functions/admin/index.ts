@@ -1,4 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
+import { STATUSES } from "./status";
 
 interface Env {
   DB: D1Database;
@@ -102,6 +103,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const clicks = (clicksR.results[0] as { n: number })?.n ?? 0;
   const conversion = clicks > 0 ? `${Math.round((total / clicks) * 100)}%` : "—";
 
+  const params = new URL(request.url).searchParams;
+  const pwChanged = params.get("pwchanged") === "1";
+  const pwError = params.get("pwerror");
+  const pwErrorMessage: Record<string, string> = {
+    wrong: "Current password is incorrect.",
+    short: "New password must be at least 8 characters.",
+    mismatch: "New password and confirmation don't match.",
+    nouser: "Admin account not set up.",
+  };
+
   const leads = leadsR.results as Record<string, unknown>[];
   const rows = leads
     .map((r) => {
@@ -118,17 +129,58 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         <td>${esc(r.nepal_location) || "—"}</td>
         <td class="details">${esc(r.details)}</td>
         <td>${esc(r.preferred_contact)}</td>
-        <td>${esc(r.status)}</td>
+        <td>
+          <form method="POST" action="/admin/status" style="margin:0">
+            <input type="hidden" name="id" value="${esc(r.id)}">
+            <select name="status" onchange="this.form.submit()"
+              style="padding:4px 6px;border:1px solid #D6E0ED;border-radius:6px;font-size:13px">
+              ${STATUSES.map(
+                (s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`,
+              ).join("")}
+            </select>
+          </form>
+        </td>
         <td>${utm}</td>
       </tr>`;
     })
     .join("");
 
   const body = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;position:relative">
       <h1>Saarathi admin</h1>
-      <a href="/admin/logout">Log out</a>
+      <div style="display:flex;gap:16px;align-items:center">
+        <details>
+          <summary style="cursor:pointer;color:#B45F00;font-size:14px">Change password</summary>
+          <form method="POST" action="/admin/change-password"
+            style="position:absolute;right:24px;margin-top:8px;background:#fff;border-radius:12px;padding:20px;
+                   box-shadow:0 4px 16px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:10px;width:260px;z-index:10">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+              Current password
+              <input type="password" name="current_password" required autocomplete="current-password"
+                style="padding:8px 10px;border:1px solid #D6E0ED;border-radius:8px;font-size:14px">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+              New password
+              <input type="password" name="new_password" required minlength="8" autocomplete="new-password"
+                style="padding:8px 10px;border:1px solid #D6E0ED;border-radius:8px;font-size:14px">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+              Confirm new password
+              <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"
+                style="padding:8px 10px;border:1px solid #D6E0ED;border-radius:8px;font-size:14px">
+            </label>
+            <button type="submit"
+              style="margin-top:4px;padding:10px;border:none;border-radius:999px;background:#0B2E5C;color:#fff;font-size:14px;font-weight:700;cursor:pointer">
+              Update password
+            </button>
+          </form>
+        </details>
+        <a href="/admin/logout">Log out</a>
+      </div>
     </div>
+
+    ${pwChanged ? `<p style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:8px;margin:0 0 16px">Password updated.</p>` : ""}
+    ${pwError ? `<p style="background:#fee2e2;color:#b91c1c;padding:10px 14px;border-radius:8px;margin:0 0 16px">${esc(pwErrorMessage[pwError] || "Could not change password.")}</p>` : ""}
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:20px">
       ${statTile("Total enquiries", total)}
