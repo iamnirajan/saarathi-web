@@ -36,8 +36,9 @@ export const site = {
 
   // Trust section extras. Each one stays hidden until filled in.
   founder: {
-    name: "", // e.g. "Nirajan"
-    photo: "", // e.g. "/founder.jpg" (put the file in public/)
+    // Real person, name and photo shown with her consent (confirmed by the owner, December 2026).
+    name: "Dhamila Devi Sharma",
+    photo: "/founder.jpg",
   },
   jobsDone: 0, // shown as a stat once > 0
   // Real customer quotes only, with their permission. Example shape:
