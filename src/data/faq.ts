@@ -15,7 +15,7 @@ export const faq = {
     },
     {
       q: "What's your refund policy?",
-      a: "If we get it wrong, we redo it free or refund that job. Cancel before we start and you get a full refund. Details are in our Refund Policy.",
+      a: "You pay our service charge plus what we spend for you. Cancel before we start: full refund. Cancel partway: 50% of the service charge plus anything spent. Our mistake: free redo or full refund.",
     },
     {
       q: "Which countries do you serve?",
@@ -42,7 +42,7 @@ export const faq = {
     },
     {
       q: "पैसा फिर्ता गर्ने नियम के छ?",
-      a: "हाम्रो गल्ती भए निःशुल्क फेरि गरिदिन्छौं, नभए त्यो कामको पैसा फिर्ता। काम सुरु हुनुअघि रद्द गर्नुभयो भने पूरै पैसा फिर्ता। विवरण हाम्रो Refund Policy मा छ।",
+      a: "तपाईं हाम्रो सेवा शुल्क र हामीले तपाईंका लागि खर्च गरेको रकम मात्र तिर्नुहुन्छ। काम सुरु हुनुअघि रद्द गर्नुभयो भने पूरै पैसा फिर्ता। बीचमा रद्द गर्नुभयो भने सेवा शुल्कको ५०% र खर्च भइसकेको रकम मात्र लाग्छ। हाम्रो गल्ती भए निःशुल्क फेरि गरिदिन्छौं वा पूरै पैसा फिर्ता।",
     },
     {
       q: "कुन-कुन देशमा सेवा दिनुहुन्छ?",

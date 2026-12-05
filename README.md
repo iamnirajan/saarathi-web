@@ -44,7 +44,7 @@ Migrations live in `migrations/` (`0001_init.sql`). The D1 binding is named `DB`
 - [ ] `registrationNo` / `pan` (leave blank to keep the trust card hidden)
 - [ ] `turnstileSiteKey` (replace the test key)
 - [ ] Domain in `public/sitemap.xml` and `public/robots.txt` (currently `https://saarathi.com.np`; during testing the site is served from a `*.pages.dev` URL, which is fine)
-- [ ] Policy pages (`src/pages/privacy.astro`, `terms.astro`, `refund-policy.astro`): fill the `NPR [AMOUNT]` Combine & Ship cap in terms, confirm the retention periods, add company registration details, and get a **legal review**. They are marked as drafts. Refund wording is pending the founder (BRD open question #4).
+- [ ] Policy pages (`src/pages/privacy.astro`, `terms.astro`, `refund-policy.astro`): plain-language versions are live without a draft banner. Get a **legal review** before the first paid job, and add company registration details once registered.
 - [ ] Social links in `site.ts` (optional)
 
 ## Testing checklist

@@ -1,31 +1,41 @@
 ---
-import Base from "../layouts/Base.astro";
-import { site } from "../config/site";
-
+import Legal from "../layouts/Legal.astro";
 ---
 
-<Base title="Refund & Damage Policy – Saarathi" description="When Saarathi offers refunds and how damage or loss claims are handled.">
-  <main class="mx-auto max-w-3xl px-5 py-12 text-[#34465F] leading-relaxed [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-[#0B2E5C] [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#0B2E5C] [&_h2]:mt-8 [&_h2]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-1 [&_a]:text-[#B45F00] [&_a]:underline">
-    <div class="rounded-xl border-2 border-[#F4A300] bg-[#FFF6E0] p-4 text-sm" role="note">
-      <strong>Draft — pending legal review.</strong> This is placeholder text for the pilot phase and has not been reviewed by a lawyer.
-    </div>
-    <h1 class="mt-8">Refund &amp; Damage Policy</h1>
+<Legal
+  title="Refund Policy – Saarathi"
+  description="When Saarathi refunds your money, and how damage or loss is handled."
+  heading="Refund Policy"
+>
+  <p>You pay two things: our <strong>service charge</strong>, plus <strong>what we spend for you</strong> (fees, purchases, courier), always with receipts.</p>
 
-    <h2>Our guarantee</h2>
-    <p>If a job isn't done as agreed in writing (wrong document, wrong address, a step we missed), we redo it free. If we can't fix it, we refund that job.</p>
+  <div class="my-6 overflow-x-auto">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="bg-bg-light text-brand">
+          <th class="p-3 font-semibold">If you cancel…</th>
+          <th class="p-3 font-semibold">You pay</th>
+          <th class="p-3 font-semibold">You get back</th>
+        </tr>
+      </thead>
+      <tbody class="[&_td]:border-t [&_td]:border-brand/10 [&_td]:p-3 [&_td]:align-top">
+        <tr><td>Before we start</td><td>Nothing</td><td>Everything</td></tr>
+        <tr><td>After we start</td><td>50% of the service charge + what we've already spent</td><td>The rest</td></tr>
+        <tr><td>After it's done</td><td>Full amount</td><td>Nothing</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-    <h2>Refunds</h2>
-    <ul>
-      <li><strong>Before we start:</strong> full refund.</li>
-      <li><strong>Partway through:</strong> refund for the unfinished part, minus costs already spent (receipts shown to you).</li>
-      <li><strong>After the job is done:</strong> not refundable, except under our guarantee.</li>
-      <li>Refunds are paid within <strong>3 business days</strong>, the same way you paid.</li>
-    </ul>
+  <ul>
+    <li><strong>Our mistake?</strong> We redo it free, or refund in full.</li>
+    <li><strong>Purchases</strong> made with your OK aren't refundable. The item is yours.</li>
+    <li><strong>Home Care:</strong> cancel anytime. This month is charged; prepaid future months come back.</li>
+    <li><strong>Refunds</strong> are paid within 3 business days, the same way you paid. Bank fees are paid by us if it's our mistake, by you if you cancel.</li>
+  </ul>
 
-    <h2>Damage and loss</h2>
-    <p>Parcel damage or loss (Pickup &amp; Drop, Combine &amp; Ship) is handled with the partner courier, case by case. We coordinate; we are not an insurer. Liability caps and Pack &amp; Carry terms are in our <a href="/terms">Terms of Service</a>.</p>
+  <h2>Damage and loss</h2>
+  <p>If a parcel is lost or damaged in transit, we help you claim from the courier. See our <a href="/terms">Terms of Service</a>.</p>
 
-    <h2>How to ask</h2>
-    <p>WhatsApp us or email <a href={`mailto:${site.email}`}>{site.email}</a> with your enquiry or job ID and what went wrong. We reply within a few business days.</p>
-  </main>
-</Base>
+  <h2>How to ask</h2>
+  <p>Send us your enquiry or job ID and what went wrong. We reply within a few business days.</p>
+</Legal>

@@ -1,0 +1,35 @@
+---
+// Shared shell for /terms, /privacy and /refund-policy: back link, plain-language prose styles, contact line.
+import Base from "./Base.astro";
+import Logo from "../components/Logo.astro";
+import { site, waLink } from "../config/site";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+}
+const { title, description, heading } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <header class="border-b border-brand/10 bg-white">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+      <a href="/" class="flex items-center gap-2 font-heading font-bold text-brand">
+        <Logo variant="light" size={32} />
+        Saarathi
+      </a>
+      <a href="/" class="py-2 text-sm font-semibold text-brand-light">&larr; Back to site</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-5 py-10 leading-relaxed text-body [&_a]:text-accent-text [&_a]:underline [&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-brand [&_li]:my-1 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6">
+    <h1 class="text-3xl font-bold text-brand">{heading}</h1>
+    <p class="text-sm text-body/70">Last updated: December 2026</p>
+    <slot />
+
+    <p class="mt-10 rounded-2xl bg-bg-light p-4 text-sm">
+      Questions? <a href={waLink()}>WhatsApp us</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </main>
+</Base>
